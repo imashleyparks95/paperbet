@@ -13,7 +13,7 @@ export async function settleHosted(store,p=provider){
   const pending=await store.all("SELECT event_id,league,MIN(checked_at) AS last_checked FROM bets WHERE status IN ('open','live','unresolved') AND start<=? AND checked_at<? GROUP BY event_id,league ORDER BY last_checked LIMIT 20",now,now-240000);
   for(let i=0;i<pending.length;i+=4)await Promise.all(pending.slice(i,i+4).map(async b=>{try{for(const r of await p.scores(b.league,[b.event_id]))await store.settle(r,p.source);checked++;}catch(e){errors.push(b.league+': '+e.message);}finally{await store.q('UPDATE bets SET checked_at=? WHERE event_id=? AND league=?',Date.now(),b.event_id,b.league).run();}}));
   const remaining=await store.q("SELECT COUNT(DISTINCT event_id) AS n FROM bets WHERE status IN ('open','live','unresolved') AND start<=? AND checked_at<?",Date.now(),Date.now()-240000).first();
-  const health={checkedAt:Date.now(),checked,remaining:remaining.n,error:errors.length?errors.join('; '):null,cadence:'Cloud task every 30 minutes; retries on next run; no browser required'};
+  const health={checkedAt:Date.now(),checked,remaining:remaining.n,error:errors.length?errors.join('; '):null,cadence:'Cloud task hourly; retries on next run; no browser required'};
   await store.q('INSERT INTO health VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value','settlement',JSON.stringify(health)).run();return health;
  }finally{await store.q("UPDATE jobs SET lease_until=0 WHERE key='settlement'").run();}
 }
@@ -31,6 +31,7 @@ async function identity(request,secret){
 export async function handle(request,env,ctx={},p=provider){
  const url=new URL(request.url);
  try{
+  if(request.method==='POST'&&request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({error:'Cross-origin request blocked'},403);
   if(url.pathname==='/mcp'&&request.method==='POST'){
    const rpc=await request.json();let result;
    if(rpc.method==='server/discover')result={supportedVersions:['2026-07-28'],capabilities:{tools:{}}};

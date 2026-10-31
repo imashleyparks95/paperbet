@@ -14,7 +14,7 @@ Hosted visitors use the platform's Site-scoped identity, preserving ledgers acro
 
 ## Background settlement
 
-The stateless Worker does not keep a Node interval alive and no native Worker cron is claimed. A separate Sites cloud task is intended to run every 30 minutes, calling `settle_paperbet`, then reading `paperbet_health`. Both MCP tools are provided by this private Site. It fetches actual ESPN summaries; it accepts no client-supplied result. No browser needs to be open. Configuration/observed run details are recorded in the delivery report after deployment.
+The stateless Worker does not keep a Node interval alive and no native Worker cron is claimed. A separate Sites cloud task is intended to run hourly, calling `settle_paperbet`, then reading `paperbet_health`. Both MCP tools are provided by this private Site. It fetches actual ESPN summaries; it accepts no client-supplied result. No browser needs to be open. Configuration/observed run details are recorded in the delivery report after deployment.
 
 Each call checks at most 20 due events, four concurrent network requests, selecting least-recently-checked events first. Run again if health reports remaining eligible work. Checks retry on the next task run after outage. `checkedAt`, error and remaining work are persisted in D1 and shown in Settings. A lease expires after two minutes if interrupted. Scheduled tasks may run late or fail; neither scheduler nor public feed provides a guaranteed SLA. A stale health timestamp must be investigated; visiting the page is not the scheduler. Repeated or missing finals never generate a loss or a fabricated void.
 
