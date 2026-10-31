@@ -26,6 +26,10 @@ ESPN's public endpoint has no key, contracted availability, source-price timesta
 
 The checked coverage table is a momentary observation, not a promise of future markets. Sports-season and bookmaker coverage vary. Actual NBA summary parsing is independently observed. Soccer extra-time ambiguity and exceptional abandonment/rescheduling rules stay unresolved. No real money, prizes or bookmaker access are involved.
 
+## Parlay ledger
+
+Migration 0002 adds per-leg records without changing previous wagers or balances. Placement batches parent plus legs under one transaction and one existing debit trigger. Settlement stores each actual final against its original event and period, then conditionally pays the parent once. The hourly updater handles both singles and leg IDs; interruption recovery aggregates ready tickets on the next run. Combined virtual odds multiply the published singles; no same-game pricing is inferred. The optional Node edition remains single-only.
+
 ## Checks and deployment
 
 Run `npm test` for original Node tests and new D1/Worker tests using real SQLite with a D1-shaped async adapter. These are deterministic fixtures confined to tests, not proof of real scheduled future outcomes. Build `npm run build:worker`; syntax-check `dist/server/index.js`. Publish the pushed source and archive through Sites. Production D1/migration/feed/request behavior is checked separately after deployment.
