@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-11-30T05:47:25.095798+00:00",
+  "url": "https://paperbet-parks.diladiop.chatgpt.site",
+  "version": "1.3.0",
+  "date": "2026-12-01",
+  "competitionsChecked": 20,
+  "groups": [
+    {
+      "name": "English Premier League",
+      "priority": 1,
+      "fixtures": 1
+    },
+    {
+      "name": "Copa del Rey",
+      "priority": 11,
+      "fixtures": 10
+    }
+  ],
+  "fixtures": 11,
+  "bettable": 1,
+  "errors": [],
+  "bookmakers": [
+    "DraftKings"
+  ],
+  "pwaAssetsVerified": true,
+  "serviceWorker": "paperbet-shell-v1.3.0",
+  "ledgerWrites": false,
+  "browserOrPhysicalIPhoneVerified": false,
+  "releaseCommit": "97795768e438b62957386fb3000fa0ef8db0afc6"
+}
