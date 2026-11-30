@@ -1,0 +1,103 @@
+# PaperBet v1.3.0 — Work Mode handoff
+
+## Exact release and destination
+
+- Repository: https://github.com/imashleyparks95/paperbet
+- Branch: `main`
+- **Tested and deployed application release SHA: `97795768e438b62957386fb3000fa0ef8db0afc6`**
+- Implementation parent: `25c3b72`; the release merge retains both the existing GitHub and Sites source histories. No history was force-replaced.
+- This handoff and post-deployment evidence are a follow-up documentation commit on `main`. They do not change the released runtime. The exact SHA above deliberately identifies the application release, rather than attempting an impossible self-referential hash of this file.
+- Existing Sites project: `appgprj_6ae649c281f88191908046279dd1e693`
+- Existing URL: https://paperbet-parks.diladiop.chatgpt.site
+- Published saved version: `appgprj_6ae649c281f88191908046279dd1e693~appgver_0c92972c6ac8819183c27e3e43252142` (Sites history version 5; app version 1.3.0).
+- Successful deployment: `appgdep_6b0d0d8cd1ec8191934230ea9e6aea26`
+- Owner-private access and existing `DB` D1 binding preserved. **Do not create another project or database.**
+- Hourly automation `Automation_d11c912376d4819185e1605027666626` remains enabled. Installed MCP endpoint `/mcp` and the `settle_paperbet`/`paperbet_health` tool names are unchanged.
+
+## Current state
+
+**Already published successfully to the existing URL.** A private read-only production probe verified `/api/health` reports 1.3.0, all four soccer batches cover the 20 competitions in priority order, and the native PWA assets include the v1.3.0 cache revision. December 1 had 11 genuine fixtures in two competitions, including ten Copa del Rey fixtures without prices that stayed visible/locked. The published response identified DraftKings for the one available complete moneyline. No live practice bets, fake fixtures or result overrides were created for this update.
+
+Exact before/after D1 readbacks showed **all rows unchanged** in sessions (17), bets (5), bet_legs (16) and transactions (27). No migration was added or altered. Historical MLS settlement mappings remain. Existing preferences, sessions, journals, accepted prices, active parlays and source records were not reset. `docs/data-preservation-v1.3.0.json` contains counts and comparison outcomes, never private row contents.
+
+After deployment, the installed PaperBet plugin successfully ran settlement and read back persisted health with checkedAt `1796017587231`, zero due events, zero remaining and no error. Access policy revision 1 still permits only the owner, and the original hourly task remains enabled. This verifies access/compatibility now, not future scheduler uptime or a new future-match payout.
+
+## Changes
+
+- Soccer-only daily match centre; no league dropdown for Soccer. Other sports keep their original league flow.
+- Previous/next day, weekday/date, native calendar and Today, initialized from the device's local date. Past and future dates, including at least seven ahead, subject to genuine feed coverage.
+- Twenty featured competitions in exact required priority; Champions League first whenever present. Fixture sorting by local kickoff, home above away, empty groups hidden, feed-provided identifying logos/crests plus flags and initial fallbacks.
+- Scheduled fixtures with missing prices remain listed. Home/Draw/Away are disabled unless a complete genuine pregame market exists. Live and completed fixtures are visible but never wagerable.
+- Two progressive five-competition batches at a time, four-request upstream limit, per-date timezone windows, shared Worker cache plus bounded memory cache, duplicate coalescing, independent errors and stale-response protection.
+- Bookmaker pinning during fresh rechecks. Complete explicitly identified bet365 quotes would be preferred if present; otherwise existing ESPN source retained. Accepted prices stay immutable and changes require acceptance.
+- Soccer regulation settlement includes stoppage time and excludes extra time/penalties in every competition. Verified ESPN ordered half-score `displayValue` arrays and final AET statuses are supported. Missing/ambiguous halves stay unresolved.
+- Worker and standalone Node share the provider/date logic. Standalone Node now supports persistent distinct-game parlays too.
+- PWA cache `paperbet-shell-v1.3.0`; offline shell only, never cached balances or odds.
+
+## Verified competition identifiers
+
+All were queried on November 30, 2026 and returned HTTP 200 with the expected ESPN league metadata. **Verified endpoint identity is not a guarantee of fixtures, odds or authoritative results on every date.** Full responses are summarized in `docs/soccer-coverage-v1.3.0.json`.
+
+| Priority | Competition | ESPN slug |
+|---|---|---|
+| 1 | UEFA Champions League | `uefa.champions` |
+| 2 | English Premier League | `eng.1` |
+| 3 | Spanish La Liga | `esp.1` |
+| 4 | Italian Serie A | `ita.1` |
+| 5 | German Bundesliga | `ger.1` |
+| 6 | French Ligue 1 | `fra.1` |
+| 7 | EFL Championship | `eng.2` |
+| 8 | UEFA Europa League | `uefa.europa` |
+| 9 | UEFA Conference League | `uefa.europa.conf` |
+| 10 | FA Cup | `eng.fa` |
+| 11 | EFL Cup (Carabao Cup) | `eng.league_cup` |
+| 12 | Copa del Rey | `esp.copa_del_rey` |
+| 13 | FIFA World Cup | `fifa.world` |
+| 14 | UEFA European Championship | `uefa.euro` |
+| 15 | FIFA Club World Cup | `fifa.cwc` |
+| 16 | UEFA Nations League | `uefa.nations` |
+| 17 | Copa América | `conmebol.america` |
+| 18 | CONCACAF Gold Cup | `concacaf.gold` |
+| 19 | FA Community Shield | `eng.charity` |
+| 20 | UEFA Super Cup | `uefa.super_cup` |
+
+## Odds investigation
+
+No qualifying reliable, legitimate, completely free bet365 odds source without accounts, subscriptions or API keys was verified. Sampled current ESPN soccer feeds identified **DraftKings**, while US sports identified **Draft Kings**. No sampled feed contained bet365. This does not prove ESPN could never include bet365 elsewhere. No bookmaker scraping, bypass or paid service was added. Source observations and primary terms links are in `docs/BET365_FINDINGS.md`. Feed and trademark asset availability do not establish redistribution rights; retain this private usage context. Retrieval time is not a certified sportsbook publication timestamp.
+
+## Tests and limitations
+
+- **35 automated tests passed**, including original financial tests, D1 atomicity/persistence, new competition singles/parlays, price rechecks and changed-price acceptance, idempotent payouts, regulation-only knockout results, null/absent odds, empty dates, exact priority, DST/UTC+14/-11 date bounds, partial failures, caching/concurrency and actual client rapid-date-switch behavior.
+- Both `npm run build` and `npm run build:worker` passed; final `node --check dist/server/index.js` and whitespace checks passed.
+- Read-only built-Worker live probe: November 29, 21 genuine fixtures across six competitions; December 1, 11 across two. Zero database calls. See `docs/worker-soccer-live-v1.3.0.json`.
+- Private deployed API/assets checked; see `docs/hosted-soccer-v1.3.0.json`.
+- No Sites preview daemon/`cua_repl.js` is available in this environment. **Real browser/mobile rendering, physical iPhone touch/calendar, Home Screen installation/update and Safari/PWA identity persistence remain unverified.** Automated UI checks do not certify those.
+- Existing non-soccer API and placement tests remain passing; no new real wagers were created to demonstrate them.
+- Public ESPN feeds and scheduler have no guaranteed SLA. Missing prices stay locked, missing regulation results unresolved. No live betting was added.
+
+## Correct build/artifact and redeployment
+
+The existing release is already live; **do not redeploy solely to perform verification**. If rollback/redeployment is required, reuse the exact saved version above with the owner-private deployment tool. Preserve the current URL, project, binding, secrets, hourly schedule and plugin contracts.
+
+To rebuild the release in an isolated checkout/worktree at the exact SHA (preserve any other work):
+
+```
+npm test
+npm run build
+npm run build:worker
+node --check dist/server/index.js
+tar -cf /tmp/paperbet-v1.3.0-worker.tar .openai/hosting.json dist/server/index.js drizzle/0000_ledger.sql drizzle/0001_atomic.sql drizzle/0002_parlays.sql drizzle/meta/_journal.json
+```
+
+`build` produces the standalone Node artifact and `build:worker` replaces `dist/` with the correct hosted Worker artifact; **Worker build must run last**. The tar must retain the `dist/server/index.js` path, not strip it to `server/index.js`. An initial archive with the stripped path was rejected before publication; this was corrected and the valid artifact deployed successfully.
+
+Delivered local artifact: `/workspace/paperbet-v1.3.0-worker.tar`.
+
+- Archive SHA256: `50d5b25a459b933bb756b1d1d0c82dbcb7fc5ffea08149579be9ce093eee6cfa` (tar timestamps can differ when rebuilt).
+- Deterministic Worker file SHA256: `f825413bc70cdc4311d89ab8fa6a8a725c2b4f921f25913026c4af6f0c24354b`.
+
+For a source-based new publication, sync the tested commit to this existing Site's source repository before saving/deploying that exact SHA. Keep both source histories; never force-replace the project. Preserve `.openai/hosting.json`. Use the owner-private operation and keep the archive unchanged until saving succeeds. Runtime credentials belong in Sites, never source or prompts. No new D1 migration is necessary.
+
+## Copy-ready Work Mode prompt
+
+> Continue PaperBet v1.3.0 in imashleyparks95/paperbet on main. Read WORK_MODE_HANDOFF.md first. Tested/deployed release: 97795768e438b62957386fb3000fa0ef8db0afc6. Verify the already-live Soccer Match Centre on https://paperbet-parks.diladiop.chatgpt.site, especially iPhone layout, native date picker, rapid date navigation, locked fixtures, singles, cross-competition parlays and PWA updates. Preserve Sites project appgprj_6ae649c281f88191908046279dd1e693, its existing D1 data, owner-private access, hourly settlement and installed plugin. Do not rebuild the app, create a replacement project/database, touch Little Big Arcade, invent data or add paid/key-required feeds. No redeployment is needed just for verification. If fixes require deployment, use the correct Worker artifact and existing project; commit and push fixes, preserve user records, verify the result and report remaining physical-device limits.

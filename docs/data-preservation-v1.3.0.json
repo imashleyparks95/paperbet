@@ -1,0 +1,33 @@
+{
+  "projectId": "appgprj_6ae649c281f88191908046279dd1e693",
+  "releaseCommit": "97795768e438b62957386fb3000fa0ef8db0afc6",
+  "tables": [
+    {
+      "table": "sessions",
+      "before": 17,
+      "after": 17,
+      "unchanged": true
+    },
+    {
+      "table": "bets",
+      "before": 5,
+      "after": 5,
+      "unchanged": true
+    },
+    {
+      "table": "bet_legs",
+      "before": 16,
+      "after": 16,
+      "unchanged": true
+    },
+    {
+      "table": "transactions",
+      "before": 27,
+      "after": 27,
+      "unchanged": true
+    }
+  ],
+  "scope": "Exact read-only before/after comparison of all returned rows; no live row contents included. No migrations or ledger writes in this release.",
+  "privateAccessUnchanged": true,
+  "hourlyScheduleUnchanged": true
+}
