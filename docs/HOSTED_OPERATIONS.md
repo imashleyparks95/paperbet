@@ -35,3 +35,7 @@ Migration 0002 adds per-leg records without changing previous wagers or balances
 Run `npm test` for original Node tests and new D1/Worker tests using real SQLite with a D1-shaped async adapter. These are deterministic fixtures confined to tests, not proof of real scheduled future outcomes. Build `npm run build:worker`; syntax-check `dist/server/index.js`. Publish the pushed source and archive through Sites. Production D1/migration/feed/request behavior is checked separately after deployment.
 
 Do not seed production test fixtures or change event clocks to manufacture a settled live bet. A real accepted future-event practice bet cannot be certified as paid correctly until the genuine event finishes. Physical iPhone Safari/Add to Home Screen, touch keyboard, OAuth persistence and long-term scheduler uptime remain separately disclosed checks.
+
+## v1.3.1 Worker request isolation
+
+Each `handle`/`settleHosted` invocation creates a request-local ESPN provider. Do not move it to module scope: promises, queue callbacks and response bodies belong to their creating Worker request and can become permanently unresolved after cancellation. Only serialized Cache API response data is shared. The standalone Node server may retain its provider because its async execution model has no Worker request ownership boundary. Home uses daily, timezone-bounded batches for every supported sport; Refresh games bypasses fixture caches. No D1 migration is involved.

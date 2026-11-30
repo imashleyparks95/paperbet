@@ -1,12 +1,11 @@
-import {soccerBatch,soccerCompetitions} from '../soccer.js';
+import {soccerBatch,soccerCompetitions,dailySportBatch} from '../soccer.js';
 import {ESPNProvider} from '../espn.js';
 import {stakeCents,leagues,parlayOdds} from '../domain.js';
 import {D1Store} from './d1-store.js';
 const ASSETS = {}; // Build embeds the existing public/ files here.
-const provider=new ESPNProvider();
 const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://a.espncdn.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store',...extra}});
-export async function settleHosted(store,p=provider){
+export async function settleHosted(store,p=new ESPNProvider()){
  const now=Date.now();const lease=await store.q("INSERT INTO jobs VALUES('settlement',?) ON CONFLICT(key) DO UPDATE SET lease_until=excluded.lease_until WHERE lease_until<? RETURNING key",now+120000,now).first();
  if(!lease)return {busy:true};
  let checked=0,errors=[];
@@ -30,7 +29,8 @@ async function identity(request,secret){
  const user=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');const mac=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(user))),n=>n.toString(16).padStart(2,'0')).join('');
  return {user,cookie:`paperbet=${user}.${mac}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=31536000`};
 }
-export async function handle(request,env,ctx={},p=provider){
+// Never retain fetch promises, queues, or response objects across Worker request lifetimes.
+export async function handle(request,env,ctx={},p=new ESPNProvider()){
  const url=new URL(request.url);
  try{
   if(request.method==='POST'&&request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({error:'Cross-origin request blocked'},403);
@@ -48,7 +48,7 @@ export async function handle(request,env,ctx={},p=provider){
    else return json({jsonrpc:'2.0',id:rpc.id,error:{code:-32601,message:'Unknown method'}});
    return json({jsonrpc:'2.0',id:rpc.id,result});
   }
-  if(!url.pathname.startsWith('/api/')){const a=ASSETS[url.pathname];if(!a)return json({error:'Not found'},404);if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed'},405);return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(a.body),c=>c.charCodeAt(0)),{headers:{...security,'Content-Type':a.type,'Cache-Control':url.pathname==='/sw.js'?'no-cache':'public,max-age=300'}});}
+  if(!url.pathname.startsWith('/api/')){const a=ASSETS[url.pathname];if(!a)return json({error:'Not found'},404);if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed'},405);return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(a.body),c=>c.charCodeAt(0)),{headers:{...security,'Content-Type':a.type,'Cache-Control':['/','/sw.js','/app.js','/match-centre.js','/style.css','/manifest.webmanifest'].includes(url.pathname)?'no-cache':'public,max-age=300'}});}
   const store=new D1Store(env.DB);
   if(!['GET','POST'].includes(request.method))return json({error:'Method not allowed'},405);
   let body={};if(request.method==='POST'){
@@ -61,11 +61,12 @@ export async function handle(request,env,ctx={},p=provider){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.0',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.1',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
   if(url.pathname==='/api/state'&&request.method==='GET')return send({...await store.snapshot(user,Object.fromEntries(url.searchParams)),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});
-  if(url.pathname==='/api/soccer'&&request.method==='GET')return send(await soccerBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch')}));
+  if(url.pathname==='/api/soccer'&&request.method==='GET')return send(await soccerBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch'),fresh:url.searchParams.get('refresh')==='1'}));
+  if(url.pathname==='/api/daily'&&request.method==='GET')return send(await dailySportBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',sport:url.searchParams.get('sport'),fresh:url.searchParams.get('refresh')==='1'}));
   if(url.pathname==='/api/events'&&request.method==='GET'){const events=await p.events(url.searchParams.get('league'));return send({events,source:p.source,fetchedAt:Date.now(),coverage:p.coverage});}
   if(url.pathname==='/api/bets'&&request.method==='POST'){
    if(!/^[\w-]{16,100}$/.test(body.requestId||''))throw Error('Valid request identifier required');

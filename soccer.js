@@ -31,11 +31,29 @@ export function soccerWindow(selectedDate,timeZone='UTC'){
  const days=[];for(let t=Math.floor(start/86400000)*86400000;t<end;t+=86400000)days.push(new Date(t).toISOString().slice(0,10).replaceAll('-',''));
  return {date:selectedDate,timeZone,start,end,days};
 }
-export async function soccerBatch(provider,{date,timeZone='UTC',batch=null}={}){
+export async function soccerBatch(provider,{date,timeZone='UTC',batch=null,fresh=false}={}){
  if(typeof provider.fixtures!=='function')throw Error('Daily soccer fixtures are unavailable with this data source');
  const window=soccerWindow(date,timeZone);if(batch!==null&&!/^[0-3]$/.test(String(batch)))throw Error('Invalid competition batch');
  const list=batch===null?soccerCompetitions:soccerCompetitions.slice(Number(batch)*5,Number(batch)*5+5);
- // Provider request limiter bounds network work across all batches and callers.
- const competitions=await Promise.all(list.map(async c=>{try{const page=await provider.fixtures(c,window);return {...c,...page};}catch(e){return {...c,events:[],error:String(e.message),unavailable:true};}}));
+ // Each Worker request owns its limiter and in-flight promises. Cached response data is shared.
+ const competitions=await Promise.all(list.map(async c=>{try{const page=await provider.fixtures(c,window,{fresh});return {...c,...page};}catch(e){return {...c,events:[],error:String(e.message),unavailable:true};}}));
  return {date,timeZone,competitions,source:provider.source,fetchedAt:Date.now(),partial:competitions.some(c=>c.error)};
+}
+
+// Daily Home overview: same fixture/market rules, grouped in the requested sport order.
+export const dailySportOrder=['Soccer','Football','Basketball','Hockey','Baseball'];
+export const dailyCompetitions=[
+ ['americanfootball_nfl','NFL','football/nfl','Football','including_overtime'],
+ ['americanfootball_ncaaf','College football','football/college-football','Football','including_overtime'],
+ ['basketball_nba','NBA','basketball/nba','Basketball','including_overtime'],
+ ['basketball_ncaab','College basketball','basketball/mens-college-basketball','Basketball','including_overtime'],
+ ['icehockey_nhl','NHL','hockey/nhl','Hockey','including_shootout'],
+ ['baseball_mlb','MLB','baseball/mlb','Baseball','including_extra_innings']
+].map(([key,name,path,sport,period],i)=>({key,name,slug:path.split('/')[1],sport,period,priority:20+i,flag:{Football:'🏈',Basketball:'🏀',Hockey:'🏒',Baseball:'⚾'}[sport]}));
+export async function dailySportBatch(provider,{date,timeZone='UTC',sport,fresh=false}={}){
+ if(!dailySportOrder.slice(1).includes(sport))throw Error('Unsupported daily sport');
+ if(typeof provider.fixtures!=='function')throw Error('Daily fixtures unavailable for this source');
+ const window=soccerWindow(date,timeZone),list=dailyCompetitions.filter(c=>c.sport===sport);
+ const competitions=await Promise.all(list.map(async c=>{try{return {...c,...await provider.fixtures(c,window,{fresh})};}catch(e){return {...c,events:[],error:String(e.message),unavailable:true};}}));
+ return {date,timeZone,sport,competitions,source:provider.source,fetchedAt:Date.now(),partial:competitions.some(c=>c.error)};
 }

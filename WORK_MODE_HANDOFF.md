@@ -1,4 +1,12 @@
-# PaperBet v1.3.0 — Work Mode handoff
+# PaperBet v1.3.1 maintenance update
+
+Current application version is **1.3.1** on `main`. This fixes the Cloudflare cross-request-promise failure by making Worker providers request-local. It adds Home's local-day all-sports order (Soccer, Football, Basketball, Hockey, Baseball), cache-bypassing Refresh games, explicit Reload page and versioned/revalidated PWA shell assets. Forty automated tests pass. The same Sites project, owner-private URL, D1 data and hourly MCP settlement integration are retained. No migrations or live ledger edits were made. Verify overlapping/canceled date loads in production and the physical iPhone UI; do not rely only on a single sequential probe.
+
+The v1.3.0 SHA, deployment IDs and evidence below are **historical**, not the v1.3.1 release identity. For current deployment, build and publish the current tested `main` commit to the same existing project, with `npm run build:worker` last. Never deploy a stale Node artifact or recreate storage.
+
+---
+
+# Historical v1.3.0 Work Mode handoff
 
 ## Exact release and destination
 

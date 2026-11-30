@@ -99,3 +99,10 @@ test('new soccer competition singles and cross-competition D1 parlays settle reg
  for(const l of legs){const r={...final(),id:l.event.id,sport_key:l.event.league,period:'regulation_90',scores:[{name:'Fixture Home',score:'1'},{name:'Fixture Away',score:'1'}]};await s.settle(r,'Test regulation');await s.settle(r,'Test retry');}
  assert.equal((await s.active('soccer')).balance,98000+3200+Math.round(1000*ticket.odds));assert.equal((await s.snapshot('soccer')).bets.length,2);assert.equal((await s.all("SELECT * FROM transactions WHERE kind='settlement'")).length,2);db.db.close();
 });
+test('an interrupted Worker request cannot poison later requests with its queued/inflight promises',async()=>{
+ const {AsyncLocalStorage}=await import('node:async_hooks');const context=new AsyncLocalStorage(),original=globalThis.fetch;const pending=[];let secondFetches=0;
+ const payload=url=>JSON.stringify({leagues:[{slug:new URL(url).pathname.split('/').at(-2)}],events:[]});
+ globalThis.fetch=function(url){if(context.getStore()==='ended-request')return new Promise(resolve=>pending.push(()=>resolve(new Response(payload(url)))));secondFetches++;return Promise.resolve(new Response(payload(url)));};
+ const request=()=>new Request('https://paperbet.test/api/soccer?date=2026-12-01&timezone=UTC&batch=0',{headers:{'oai-authenticated-user-id':'test'}}),env={DB:{}};
+ let first;try{first=context.run('ended-request',()=>handle(request(),env));await new Promise(r=>setImmediate(r));assert.equal(pending.length,4);const second=await Promise.race([context.run('new-request',()=>handle(request(),env)),new Promise((_,reject)=>setTimeout(()=>reject(Error('New request reused another request’s unresolved promises')),250))]);const data=await second.json();assert.equal(second.status,200);assert.equal(data.competitions.length,5);assert.ok(data.competitions.every(c=>!c.error));assert.equal(secondFetches,5);}finally{try{for(let round=0;round<3;round++){while(pending.length)pending.shift()();await new Promise(r=>setImmediate(r));}if(first)await first;}finally{globalThis.fetch=original;}}
+});

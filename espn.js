@@ -39,8 +39,8 @@ export class ESPNProvider {
   const matchStatus=states[status?.name]||(status?.state==='post'?'final':status?.state==='in'?'live':scheduled?'scheduled':'unresolved');
   return {id:'espn:'+day(start)+':'+raw.id,providerEventId:String(raw.id),league:l.key,leagueName:l.name,sport:l.sport,period:l.period,home:h.team.displayName,away:a.team.displayName,homeId:String(h.id),awayId:String(a.id),homeCrest:h.team.logo||h.team.logos?.[0]?.href||null,awayCrest:a.team.logo||a.team.logos?.[0]?.href||null,start,bookmaker:chosen?.o.provider?.name||null,bookmakerKey:chosen?String(chosen.o.provider?.id||'espn'):null,updated:retrievedAt,source:this.source,freshness:'retrieved',outcomes,status:matchStatus,statusText:status?.shortDetail||status?.description||matchStatus,bettable:scheduled&&start>Date.now()&&!!chosen,homeScore:status?.state!=='pre'?h.score:null,awayScore:status?.state!=='pre'?a.score:null};
  }
- async fixtures(competition,window){
-  const pages=await Promise.allSettled(window.days.map(d=>this.request(paths[competition.key]+'/scoreboard?limit=1000&dates='+d)));
+ async fixtures(competition,window,{fresh=false}={}){
+  const pages=await Promise.allSettled(window.days.map(d=>this.request(paths[competition.key]+'/scoreboard?limit=1000&dates='+d,fresh?0:45000)));
   const good=pages.filter(p=>p.status==='fulfilled').map(p=>p.value),errors=pages.filter(p=>p.status==='rejected').map(p=>p.reason.message);
   if(!good.length)throw Error(errors[0]||'Competition unavailable');
   if(good.some(p=>!p.leagues?.some(l=>l.slug===competition.slug)))throw Error('Competition unavailable: feed identity could not be verified');

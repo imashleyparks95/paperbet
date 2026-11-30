@@ -2,6 +2,16 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.1 — Worker lifetime fix and today’s Home
+
+The Worker now creates its ESPN provider inside each request. In-flight fetch promises, limiter queues and response bodies never cross Worker request lifetimes. A canceled date load can no longer leave another request waiting on promises created by an ended request. The platform response cache still shares serialized fixture data; Node retains its normal long-running server cache.
+
+Home starts with all supported sports for the device's current local date, grouped Soccer → Football → Basketball → Hockey → Baseball. Soccer keeps all 20 featured competitions; the remaining sections use NFL/NCAAF, NBA/NCAAB, NHL and MLB. Individual sport league browsers remain available. Daily fixtures without odds and completed/live games stay visible and locked. Clicking Home returns to today's all-sports view.
+
+**Refresh games** retries the selected date across all current groups and bypasses fixture caches. **Reload page** reloads the app, guards an in-flight placement and confirms clearing an unplaced parlay. Automatic refresh does not repeatedly cancel an already-loading date. The PWA shell is v1.3.1 and application assets have versioned URLs and revalidation headers. Database schema, records, owner-private URL, provider attribution and hourly settlement are unchanged.
+
+40 tests pass, including an interrupted-request isolation regression and all-sport Home order/date/refresh controls. Physical iPhone checks remain unverified. Earlier delivery notes below are retained as historical evidence.
+
 ## Current delivery status
 
 The existing application has been continued as **v1.3.0**, adding a separate owner-private Sites HTTPS deployment with Cloudflare Workers and durable D1 storage. The Node/SQLite edition is retained. No Little Big Arcade files, project, storage or deployment are involved.
