@@ -6,7 +6,7 @@ export const leagues = [
  ...[['soccer_epl','Premier League'],['soccer_uefa_champs_league','Champions League'],['soccer_spain_la_liga','La Liga'],['soccer_germany_bundesliga','Bundesliga'],['soccer_italy_serie_a','Serie A'],['soccer_france_ligue_one','Ligue 1'],['soccer_usa_mls','MLS']].map(([k,n])=>[k,n,'Soccer','regulation_90'])
 ].map(([key,name,sport,period])=>({key,name,sport,period}));
 for(const c of soccerCompetitions){const i=leagues.findIndex(l=>l.key===c.key);if(i>=0)leagues[i]={...leagues[i],...c};else leagues.push(c);}
-export function acceptedMarket(e){return {key:'h2h',period:e.period,providerEventId:e.providerEventId||e.id||e.event_id,bookmakerKey:e.bookmakerKey,bookmaker:e.bookmaker,source:e.source,homeId:e.homeId,awayId:e.awayId,outcomes:e.outcomes};}
+export function acceptedMarket(e){return {key:'h2h',period:e.period,soccerTwoUp:e.soccerTwoUp===true,providerEventId:e.providerEventId||e.id||e.event_id,bookmakerKey:e.bookmakerKey,bookmaker:e.bookmaker,source:e.source,homeId:e.homeId,awayId:e.awayId,outcomes:e.outcomes};}
 export function american(decimal) { return decimal>=2 ? Math.round((decimal-1)*100) : Math.round(-100/(decimal-1)); }
 export function returns(stake,decimal) { if(!Number.isSafeInteger(stake)||stake<=0||!Number.isFinite(decimal)||decimal<=1) throw Error('Invalid stake or odds');const payout=Math.round(stake*decimal);if(!Number.isSafeInteger(payout))throw Error('Potential return exceeds supported limits');return payout; }
 export function parlayOdds(legs){if(!Array.isArray(legs)||legs.length<2||legs.length>8)throw Error('Choose 2–8 legs from different games');if(new Set(legs.map(l=>l.event_id||l.event?.id)).size!==legs.length)throw Error('Only one selection per game is allowed; same-game parlays are not supported');const price=legs.reduce((n,l)=>{const d=l.odds??l.outcome?.price;if(!Number.isFinite(d)||d<=1)throw Error('Invalid parlay odds');return n*d;},1);if(!Number.isFinite(price))throw Error('Invalid parlay odds');return price;}
@@ -28,8 +28,13 @@ export function decide(bet,result){
  const h=Number(home.score),a=Number(away.score);
  if(h===a&&bet.period!=='regulation_90') { if(bet.league==='americanfootball_nfl') return {status:'void',payout:bet.stake}; return null; }
  const winner=h===a?'Draw':h>a?bet.home:bet.away;
- const won=winner===bet.selection;
- return {status:won?'won':'lost',payout:won?returns(bet.stake,bet.odds):0};
+ let market={};try{market=typeof bet.market==='string'?JSON.parse(bet.market):bet.market||{};}catch{}
+ if(winner===bet.selection)return {status:'won',payout:returns(bet.stake,bet.odds),reason:'match_result'};
+ if(market.soccerTwoUp===true&&bet.period==='regulation_90'&&bet.selection!=='Draw'){
+  if(result.regulationTimeline?.verified!==true)return null;
+  if(result.regulationTimeline.leaders?.some(t=>t.teamName===bet.selection))return {status:'won',payout:returns(bet.stake,bet.odds),reason:'two_goal_lead'};
+ }
+ return {status:'lost',payout:0,reason:'match_result'};
 }
 export function statistics(bets,session,transactions){
  const settled=bets.filter(b=>['won','lost'].includes(b.status)),wins=settled.filter(b=>b.status==='won').length;

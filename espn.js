@@ -4,6 +4,24 @@ const paths={americanfootball_nfl:'football/nfl',americanfootball_ncaaf:'footbal
 for(const c of soccerCompetitions)paths[c.key]='soccer/'+c.slug;
 const day=t=>new Date(t).toISOString().slice(0,10).replaceAll('-','');
 export function decimalAmerican(value){const s=String(value).trim().toUpperCase();if(s==='EVEN'||s==='EVS')return 2;if(!/^[+-]?\d+$/.test(s))return null;const n=Number(s);return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):null;}
+// A final, complete regulation timeline is required. Missing/VAR-ambiguous data is never guessed.
+export function regulationGoalTimeline(competition,scores,keyEvents){
+ const unverified={verified:false,leaders:[],goals:[]};
+ if(!Array.isArray(keyEvents)||!Array.isArray(scores)||scores.length!==2)return unverified;
+ if(!keyEvents.some(e=>e.type?.type==='end-regular-time'&&Number(e.period?.number)===2))return unverified;
+ const regulation=keyEvents.filter(e=>[1,2].includes(Number(e.period?.number)));
+ if(regulation.some(e=>/var|cancel|disallow|overturn/i.test((e.type?.type||'')+' '+(e.type?.text||''))))return unverified;
+ const scoring=regulation.filter(e=>e.scoringPlay===true),validTypes=new Set(['goal','own-goal','penalty---scored','penalty-scored','penalty-kick---scored']);
+ if(scoring.some(e=>!e.id||!validTypes.has(e.type?.type)||!scores.some(t=>String(t.id)===String(e.team?.id))||!Number.isFinite(e.clock?.value)||e.clock.value<0))return unverified;
+ if(new Set(scoring.map(e=>String(e.id))).size!==scoring.length)return unverified;
+ scoring.sort((a,b)=>Number(a.period.number)-Number(b.period.number)||a.clock.value-b.clock.value);
+ if(scoring.some((e,i)=>i&&e.period.number===scoring[i-1].period.number&&e.clock.value===scoring[i-1].clock.value))return unverified;
+ const count=scores.map(()=>0),leaders=[],goals=[];
+ for(const e of scoring){const index=scores.findIndex(t=>String(t.id)===String(e.team.id));count[index]++;const point={eventId:String(e.id),teamId:String(e.team.id),teamName:scores[index].name,period:Number(e.period.number),clock:e.clock.displayValue||String(e.clock.value),scores:[...count]};goals.push(point);if(count[index]-count[1-index]>=2&&!leaders.some(l=>l.teamId===point.teamId))leaders.push(point);}
+ if(scores.some((s,i)=>!/^\d+$/.test(String(s.score))||count[i]!==Number(s.score)))return unverified;
+ return {verified:true,leaders,goals,source:'ESPN summary keyEvents; verified regulation period totals'};
+}
+
 export class ESPNProvider {
  constructor({fetcher=(...args)=>fetch(...args),sharedCache=globalThis.caches?.default}={}){this.fetcher=fetcher;this.key=true;this.source='ESPN public scoreboard';this.cache=new Map();this.inflight=new Map();this.quota=null;this.blockedUntil=0;this.activeRequests=0;this.queue=[];this.sharedCache=sharedCache;}
  async limited(fn){if(this.activeRequests>=4)await new Promise(resolve=>this.queue.push(resolve));else this.activeRequests++;try{return await fn();}finally{const next=this.queue.shift();if(next)next();else this.activeRequests--;}}
@@ -51,5 +69,5 @@ export class ESPNProvider {
  parseId(id){const m=/^espn:(\d{8}):(\d+)$/.exec(id);if(!m)throw Error('Invalid public-feed event identifier');return {date:m[1],id:m[2]};}
  async verify(key,id,bookmakerKey){const parsed=this.parseId(id),l=leagues.find(l=>l.key===key);if(!l||!paths[key])throw Error('Unsupported league');const data=await this.request(paths[key]+'/scoreboard?limit=1000&dates='+parsed.date,0);const raw=data.events?.find(e=>String(e.id)===parsed.id),e=raw&&this.normalize(raw,l,{bookmakerKey,retrievedAt:data._retrievedAt});if(!e||e.id!==id||e.bookmakerKey!==bookmakerKey)throw Error('Event closed, market unavailable or source changed. Refresh the games list.');return e;}
  async scores(key,pending=[]){const l=leagues.find(l=>l.key===key);if(!l||!paths[key])throw Error('Unsupported league');const results=[];for(const id of pending){const parsed=this.parseId(id);const data=await this.request(paths[key]+'/summary?event='+parsed.id,60000);const c=data.header?.competitions?.find(c=>String(c.id)===parsed.id);if(!c)continue;const status=c.status?.type;const final=status?.completed===true&&status.state==='post'&&['STATUS_FINAL','STATUS_FULL_TIME','STATUS_FINAL_OVERTIME','STATUS_FINAL_SO','STATUS_FINAL_AET','STATUS_FINAL_PEN','STATUS_FINAL_PENALTIES'].includes(status.name);let period=l.period;let scores=c.competitors?.map(t=>({id:String(t.id),name:t.team?.displayName,score:typeof t.score==='object'?t.score.value:t.score}));if(l.sport==='Soccer'&&final){const regulation=c.competitors?.map(t=>{const lines=t.linescores||[];const numbered=lines.some(p=>p.period!==undefined),first=numbered?lines.find(p=>Number(p.period)===1):lines[0],second=numbered?lines.find(p=>Number(p.period)===2):lines[1];const halfScore=p=>p?.value===undefined?p?.displayValue:p.value;const one=halfScore(first),two=halfScore(second);return {id:String(t.id),name:t.team?.displayName,score:first&&second&&/^\d+$/.test(String(one))&&/^\d+$/.test(String(two))?String(Number(one)+Number(two)):null};});if(regulation?.every(s=>s.score!==null))scores=regulation;else period='unverified_period';}
- const names={STATUS_POSTPONED:'postponed',STATUS_CANCELED:'canceled',STATUS_SUSPENDED:'suspended',STATUS_ABANDONED:'abandoned'};results.push({id,sport_key:key,completed:final,authoritative:final,status:final?'final':names[status?.name]||(status?.state==='in'?'live':'unresolved'),period,scores,source:this.source,providerEventId:parsed.id,verifiedAt:Date.now()});}return results;}
+ const names={STATUS_POSTPONED:'postponed',STATUS_CANCELED:'canceled',STATUS_SUSPENDED:'suspended',STATUS_ABANDONED:'abandoned'};results.push({id,sport_key:key,completed:final,authoritative:final,status:final?'final':names[status?.name]||(status?.state==='in'?'live':'unresolved'),period,scores,finalScores:c.competitors?.map(t=>({id:String(t.id),name:t.team?.displayName,score:typeof t.score==='object'?t.score.value:t.score})),regulationTimeline:l.sport==='Soccer'&&final&&period==='regulation_90'?regulationGoalTimeline(c,scores,data.keyEvents):null,source:this.source,providerEventId:parsed.id,verifiedAt:Date.now()});}return results;}
 }

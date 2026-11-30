@@ -2,6 +2,16 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.2 — quick slip, 2-goal practice payouts and settled results
+
+Tap a genuine price to open a compact persistent bottom slip. Enter a virtual wager and press Place Bet without an extra review step. Additional distinct games automatically turn the same draft into a parlay with updated leg count and combined odds. Tap the summary to expand all selections, individual prices, match details and optional journal. Tapping a selected price removes it; choosing another outcome in the same game replaces the existing leg. Draft values survive routine fixture refreshes. Stale prices still require explicit changed-price acceptance before placing.
+
+New soccer team-win picks from this UI explicitly accept a **bet365-style 2-goal lead practice rule**. It is stored in each accepted market (including each parlay leg), never retroactively applied to old wagers, and does not change the actual bookmaker supplying the ESPN odds. Draw selections remain standard regulation moneylines. This simulator is not placing bets through bet365 or guaranteeing its promotional eligibility.
+
+Two-goal evidence comes from the final ESPN regulation-time `keyEvents` goal timeline, reconciled against verified half-score totals. Own goals are credited to the benefiting team; extra time and shootouts are excluded. Missing goals, duplicates, ambiguous ordering or VAR/cancellation markers leave an otherwise losing practice selection unresolved. No winner is invented. **The rule is verified after the final result; this is not an immediate live payout.** Actual regulation winners can settle normally without needing early-payout evidence. The hourly process and idempotent ledger are retained.
+
+My Bets now includes a Settled filter and displays saved scores for singles and each parlay leg, plus verified 2-goal payout reasons. App/PWA version is 1.3.2. No schema change or bankroll reset is involved. See `docs/QUICK_SLIP.md`. Fifty-six automated tests cover the new interaction, changed-price acceptance, retry/double-tap behavior, verified lead reversals and D1/Node settlement; physical iPhone keyboard/layout verification is still outstanding.
+
 ## v1.3.1 — Worker lifetime fix and today’s Home
 
 The Worker now creates its ESPN provider inside each request. In-flight fetch promises, limiter queues and response bodies never cross Worker request lifetimes. A canceled date load can no longer leave another request waiting on promises created by an ended request. The platform response cache still shares serialized fixture data; Node retains its normal long-running server cache.

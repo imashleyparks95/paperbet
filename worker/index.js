@@ -61,7 +61,7 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.1',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.2',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
   if(url.pathname==='/api/state'&&request.method==='GET')return send({...await store.snapshot(user,Object.fromEntries(url.searchParams)),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});
@@ -75,13 +75,13 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
    if(body.legs!==undefined){
     if(!Array.isArray(body.legs)||body.legs.length<2||body.legs.length>8)throw Error('Choose 2–8 legs from different games');
     if(new Set(body.legs.map(l=>l.eventId)).size!==body.legs.length)throw Error('Same-game parlays are not supported');
-    const verified=[];for(const l of body.legs){const event=await p.verify(l.league,l.eventId,l.bookmakerKey),outcome=event.outcomes.find(o=>o.name===l.selection);if(!outcome)throw Error('A parlay selection is no longer available');verified.push({event,outcome});}
+    const verified=[];for(const l of body.legs){const event=await p.verify(l.league,l.eventId,l.bookmakerKey),outcome=event.outcomes.find(o=>o.name===l.selection);if(!outcome)throw Error('A parlay selection is no longer available');event.soccerTwoUp=l.soccerTwoUp===true&&event.sport==='Soccer'&&outcome.name!=='Draw';verified.push({event,outcome});}
     parlayOdds(verified);
     if(verified.some((l,i)=>l.outcome.price!==body.legs[i].odds))return send({error:'Parlay odds changed. Review every leg and accept the new prices.',legs:verified},409);
     return send({bet:await store.placeParlay(user,body.requestId,verified,stake,String(body.note||''),body.sessionId)},201);
    }
    const event=await p.verify(body.league,body.eventId,body.bookmakerKey),outcome=event.outcomes.find(o=>o.name===body.selection);
-   if(!outcome)throw Error('Selection no longer available');if(outcome.price!==body.odds)return send({error:'Odds changed. Review and accept the new price.',event,outcome},409);
+   if(!outcome)throw Error('Selection no longer available');event.soccerTwoUp=body.soccerTwoUp===true&&event.sport==='Soccer'&&outcome.name!=='Draw';if(outcome.price!==body.odds)return send({error:'Odds changed. Review and accept the new price.',event,outcome},409);
    return send({bet:await store.place(user,body.requestId,event,outcome,stake,String(body.note||''),body.sessionId)},201);
   }
   if(url.pathname==='/api/reset'&&request.method==='POST'){if(body.confirmation!=='RESET')throw Error('Reset confirmation required');await store.reset(user,body.starting);return send({ok:true});}

@@ -1,4 +1,14 @@
-# PaperBet v1.3.1 maintenance update
+# Current update: PaperBet v1.3.2
+
+The current `main` update replaces separate single/parlay modals with one compact bottom slip: first selection is a single; additional games update leg count and odds; tapping the summary expands every leg and price. The wager field and Place Bet action are directly accessible. Existing real-price checks, changed-price confirmation and idempotent ledger are preserved.
+
+New soccer team picks explicitly opt into a stored 2-goal lead **practice** rule. This is verified from the final regulation-time ESPN goal timeline, not an immediate live payout and not a claim of bet365-sourced odds. Old wagers retain their original rules, draws do not receive the promotion, and unverifiable lead histories remain unresolved. Settled results show scores and payout reasons, including per-parlay-leg results. No D1 migration, user-data reset or replacement project is part of this update.
+
+Run `npm test`, `npm run build`, then `npm run build:worker` last. Continue using Sites project `appgprj_6ae649c281f88191908046279dd1e693`, owner-private access, the existing D1 binding and hourly MCP settlement. The older SHA/deployment evidence below is historical. Check `package.json` and current `main` for the v1.3.2 release; see `docs/QUICK_SLIP.md` for verification limits and rule details.
+
+---
+
+# Historical v1.3.1 maintenance update
 
 Current application version is **1.3.1** on `main`. This fixes the Cloudflare cross-request-promise failure by making Worker providers request-local. It adds Home's local-day all-sports order (Soccer, Football, Basketball, Hockey, Baseball), cache-bypassing Refresh games, explicit Reload page and versioned/revalidated PWA shell assets. Forty automated tests pass. The same Sites project, owner-private URL, D1 data and hourly MCP settlement integration are retained. No migrations or live ledger edits were made. Verify overlapping/canceled date loads in production and the physical iPhone UI; do not rely only on a single sequential probe.
 

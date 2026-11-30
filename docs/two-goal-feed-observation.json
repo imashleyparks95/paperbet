@@ -1,0 +1,90 @@
+{
+  "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879229",
+  "eventId": "401879229",
+  "competitors": [
+    {
+      "id": "368",
+      "name": "Everton",
+      "score": "1",
+      "linescores": [
+        {
+          "displayValue": "1"
+        },
+        {
+          "displayValue": "0"
+        }
+      ]
+    },
+    {
+      "id": "364",
+      "name": "Liverpool",
+      "score": "1",
+      "linescores": [
+        {
+          "displayValue": "1"
+        },
+        {
+          "displayValue": "0"
+        }
+      ]
+    }
+  ],
+  "keyEvents": [
+    {
+      "id": "55860722",
+      "type": {
+        "id": "70",
+        "text": "Goal",
+        "type": "goal"
+      },
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 276.0,
+        "displayValue": "5'"
+      },
+      "scoringPlay": true,
+      "team": {
+        "id": "364",
+        "displayName": "Liverpool"
+      }
+    },
+    {
+      "id": "55861578",
+      "type": {
+        "id": "97",
+        "text": "Own Goal",
+        "type": "own-goal"
+      },
+      "period": {
+        "number": 1
+      },
+      "clock": {
+        "value": 1461.0,
+        "displayValue": "25'"
+      },
+      "scoringPlay": true,
+      "team": {
+        "id": "368",
+        "displayName": "Everton"
+      }
+    },
+    {
+      "id": "55866468",
+      "type": {
+        "id": "83",
+        "text": "End Regular Time",
+        "type": "end-regular-time"
+      },
+      "period": {
+        "number": 2
+      },
+      "clock": {
+        "value": 5400.0,
+        "displayValue": "90'+4'"
+      },
+      "scoringPlay": false
+    }
+  ]
+}
