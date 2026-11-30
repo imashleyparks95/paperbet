@@ -1,4 +1,4 @@
-import {decide,returns,statistics,parlayOdds,decideParlay} from '../domain.js';
+import {decide,returns,statistics,parlayOdds,decideParlay,acceptedMarket} from '../domain.js';
 export class D1Store {
  constructor(db){this.db=db.withSession?db.withSession('first-primary'):db;}
  q(sql,...args){return this.db.prepare(sql).bind(...args);}
@@ -9,9 +9,9 @@ export class D1Store {
  async placeParlay(user,key,legs,stake,note,sessionId){
   const old=await this.duplicate(user,key);if(old)return old;
   const odds=parlayOdds(legs);returns(stake,odds);if(legs.some(l=>l.event.start<=Date.now()))throw Error('A game has started. Parlay betting is closed');
-  const id=crypto.randomUUID(),at=Date.now(),snapshots=legs.map(({event:e,outcome:o})=>({event_id:e.id,league:e.league,sport:e.sport,home:e.home,away:e.away,start:e.start,selection:o.name,odds:o.price,period:e.period,bookmaker:e.bookmaker,outcomes:e.outcomes,price_at:e.updated}));
+  const id=crypto.randomUUID(),at=Date.now(),snapshots=legs.map(({event:e,outcome:o})=>({event_id:e.id,league:e.league,sport:e.sport,home:e.home,away:e.away,start:e.start,selection:o.name,odds:o.price,period:e.period,bookmaker:e.bookmaker,bookmakerKey:e.bookmakerKey,providerEventId:e.providerEventId,source:e.source,homeId:e.homeId,awayId:e.awayId,outcomes:e.outcomes,price_at:e.updated}));
   const statements=[this.q(`INSERT INTO bets(id,user_id,session_id,request_id,event_id,league,sport,home,away,start,selection,odds,stake,period,bookmaker,market,price_at,placed_at,status,note) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open',? WHERE NOT EXISTS(SELECT 1 FROM bets WHERE user_id=? AND request_id=?)`,id,user,sessionId,key,'parlay:'+id,'parlay','Parlay',legs.length+'-leg parlay','',Math.min(...snapshots.map(l=>l.start)),snapshots.map(l=>l.selection).join(' + '),odds,stake,'per_leg','Published leg prices',JSON.stringify({key:'parlay',legs:snapshots}),at,at,String(note).slice(0,2000),user,key)];
-  snapshots.forEach((l,i)=>statements.push(this.q(`INSERT INTO bet_legs(bet_id,leg_index,event_id,league,sport,home,away,start,selection,odds,period,bookmaker,market,price_at) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM bets WHERE id=?)`,id,i,l.event_id,l.league,l.sport,l.home,l.away,l.start,l.selection,l.odds,l.period,l.bookmaker,JSON.stringify({key:'h2h',outcomes:l.outcomes}),l.price_at,id)));
+  snapshots.forEach((l,i)=>statements.push(this.q(`INSERT INTO bet_legs(bet_id,leg_index,event_id,league,sport,home,away,start,selection,odds,period,bookmaker,market,price_at) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM bets WHERE id=?)`,id,i,l.event_id,l.league,l.sport,l.home,l.away,l.start,l.selection,l.odds,l.period,l.bookmaker,JSON.stringify(acceptedMarket(l)),l.price_at,id)));
   await this.db.batch(statements);return this.duplicate(user,key);
  }
  async dueEvents(now=Date.now()){
@@ -33,7 +33,7 @@ export class D1Store {
   const id=crypto.randomUUID(),at=Date.now();
   // One SQL statement + triggers is the transaction. Concurrent requests cannot overspend.
   await this.q(`INSERT INTO bets(id,user_id,session_id,request_id,event_id,league,sport,home,away,start,selection,odds,stake,period,bookmaker,market,price_at,placed_at,status,note)
-   SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open',? WHERE NOT EXISTS(SELECT 1 FROM bets WHERE user_id=? AND request_id=?)`,id,user,sessionId,key,event.id,event.league,event.sport,event.home,event.away,event.start,outcome.name,outcome.price,stake,event.period,event.bookmaker,JSON.stringify({key:'h2h',period:event.period,outcomes:event.outcomes}),event.updated,at,String(note).slice(0,2000),user,key).run();
+   SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open',? WHERE NOT EXISTS(SELECT 1 FROM bets WHERE user_id=? AND request_id=?)`,id,user,sessionId,key,event.id,event.league,event.sport,event.home,event.away,event.start,outcome.name,outcome.price,stake,event.period,event.bookmaker,JSON.stringify(acceptedMarket(event)),event.updated,at,String(note).slice(0,2000),user,key).run();
   return this.duplicate(user,key);
  }
  async settle(result,source){

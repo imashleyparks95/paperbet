@@ -1,0 +1,364 @@
+{
+  "checkedAt": "2026-11-30T05:39:45.332679+00:00",
+  "observations": [
+    {
+      "sport": "soccer",
+      "slug": "eng.1",
+      "date": "20261129",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261129&limit=1000",
+      "fixtures": 6,
+      "bookmakers": {},
+      "moneylineObservations": [],
+      "finalObservation": {
+        "eventId": "401879229",
+        "status": {
+          "type": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          }
+        },
+        "scores": [
+          {
+            "teamId": "368",
+            "score": "1",
+            "linescores": [
+              {
+                "displayValue": "1"
+              },
+              {
+                "displayValue": "0"
+              }
+            ]
+          },
+          {
+            "teamId": "364",
+            "score": "1",
+            "linescores": [
+              {
+                "displayValue": "1"
+              },
+              {
+                "displayValue": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "soccer",
+      "slug": "uefa.champions",
+      "date": "20261125",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=20261125&limit=1000",
+      "fixtures": 9,
+      "bookmakers": {},
+      "moneylineObservations": [],
+      "finalObservation": {
+        "eventId": "401915378",
+        "status": {
+          "type": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          }
+        },
+        "scores": [
+          {
+            "teamId": "21922",
+            "score": "1",
+            "linescores": [
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "1"
+              }
+            ]
+          },
+          {
+            "teamId": "83",
+            "score": "4",
+            "linescores": [
+              {
+                "displayValue": "1"
+              },
+              {
+                "displayValue": "3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "soccer",
+      "slug": "esp.1",
+      "date": "20261130",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261130&limit=1000",
+      "fixtures": 1,
+      "bookmakers": {
+        "DraftKings": 1
+      },
+      "moneylineObservations": [
+        {
+          "eventId": "401882792",
+          "bookmaker": "DraftKings",
+          "completeThreeWay": true
+        }
+      ],
+      "finalObservation": null
+    },
+    {
+      "sport": "soccer",
+      "slug": "ita.1",
+      "date": "20261130",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130&limit=1000",
+      "fixtures": 2,
+      "bookmakers": {
+        "DraftKings": 2
+      },
+      "moneylineObservations": [
+        {
+          "eventId": "401875095",
+          "bookmaker": "DraftKings",
+          "completeThreeWay": true
+        },
+        {
+          "eventId": "401875019",
+          "bookmaker": "DraftKings",
+          "completeThreeWay": true
+        }
+      ],
+      "finalObservation": null
+    },
+    {
+      "sport": "soccer",
+      "slug": "eng.fa",
+      "date": "20260516",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard?dates=20260516&limit=1000",
+      "fixtures": 1,
+      "bookmakers": {},
+      "moneylineObservations": [],
+      "finalObservation": {
+        "eventId": "401867655",
+        "status": {
+          "type": {
+            "id": "28",
+            "name": "STATUS_FULL_TIME",
+            "state": "post",
+            "completed": true,
+            "description": "Full Time",
+            "detail": "FT",
+            "shortDetail": "FT"
+          }
+        },
+        "scores": [
+          {
+            "teamId": "363",
+            "score": "0",
+            "linescores": [
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              }
+            ]
+          },
+          {
+            "teamId": "382",
+            "score": "1",
+            "linescores": [
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "soccer",
+      "slug": "fifa.world",
+      "date": "20260719",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=20260719&limit=1000",
+      "fixtures": 1,
+      "bookmakers": {},
+      "moneylineObservations": [],
+      "finalObservation": {
+        "eventId": "760517",
+        "status": {
+          "type": {
+            "id": "45",
+            "name": "STATUS_FINAL_AET",
+            "state": "post",
+            "completed": true,
+            "description": "Final Score - After Extra Time",
+            "detail": "AET",
+            "shortDetail": "AET"
+          }
+        },
+        "scores": [
+          {
+            "teamId": "164",
+            "score": "1",
+            "linescores": [
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "1"
+              }
+            ]
+          },
+          {
+            "teamId": "202",
+            "score": "0",
+            "linescores": [
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              },
+              {
+                "displayValue": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sport": "football",
+      "slug": "nfl",
+      "date": "20261130",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261130&limit=1000",
+      "fixtures": 1,
+      "bookmakers": {
+        "Draft Kings": 1
+      },
+      "moneylineObservations": [
+        {
+          "eventId": "401873094",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        }
+      ],
+      "finalObservation": null
+    },
+    {
+      "sport": "basketball",
+      "slug": "nba",
+      "date": "20261130",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261130&limit=1000",
+      "fixtures": 7,
+      "bookmakers": {
+        "Draft Kings": 7
+      },
+      "moneylineObservations": [
+        {
+          "eventId": "401910061",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910062",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910063",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910064",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910065",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910066",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401910067",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        }
+      ],
+      "finalObservation": null
+    },
+    {
+      "sport": "hockey",
+      "slug": "nhl",
+      "date": "20261130",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261130&limit=1000",
+      "fixtures": 6,
+      "bookmakers": {
+        "Draft Kings": 6
+      },
+      "moneylineObservations": [
+        {
+          "eventId": "401892825",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401892826",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401892827",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401892828",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401892829",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        },
+        {
+          "eventId": "401892830",
+          "bookmaker": "Draft Kings",
+          "completeThreeWay": false
+        }
+      ],
+      "finalObservation": null
+    }
+  ],
+  "bet365Observed": false
+}

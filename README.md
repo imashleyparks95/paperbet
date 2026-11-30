@@ -4,11 +4,27 @@ Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source,
 
 ## Current delivery status
 
-The existing application has been continued as **v1.2.0**, adding a separate owner-private Sites HTTPS deployment with Cloudflare Workers and durable D1 storage. The Node/SQLite edition is retained. No Little Big Arcade files, project, storage or deployment are involved.
+The existing application has been continued as **v1.3.0**, adding a separate owner-private Sites HTTPS deployment with Cloudflare Workers and durable D1 storage. The Node/SQLite edition is retained. No Little Big Arcade files, project, storage or deployment are involved.
 
 Live feed checks found and fixed two production adapter defects: NFL date-range requests fail, so fixtures are fetched by individual UTC day; odds arrays can contain null entries. Live access/coverage evidence is in `docs/live-coverage.json`; an actual ESPN final is in `docs/live-result.json`. These files are observations, never production input. No fallback odds/results are generated.
 
 See `docs/HOSTED_OPERATIONS.md` for hosted architecture, scheduler setup, privacy, migration and verification limits.
+## v1.3.0 Soccer Match Centre
+
+Soccer opens a local-date match centre with all 20 featured competitions in the requested priority order. There is no Soccer league dropdown; other sports retain their existing league browsing. Date arrows, a native calendar and Today support past dates and at least seven days ahead, subject to the feed. Competition sections without fixtures are hidden. Scheduled fixtures without complete prices remain listed with disabled Home/Draw/Away controls, as do completed/live fixtures. Home appears above away. The existing single/parlay slip works across competitions. MLS is excluded from featured browsing, but remains supported for historical bets and settlement.
+
+Four five-competition API batches load progressively, two at a time. The provider limits upstream requests to four, coalesces duplicates, caches browsing for 45 seconds (bounded memory plus the hosted Worker Cache API), and isolates errors per competition. Only the UTC day(s) intersecting the selected local civil date are fetched. A different date aborts the prior client request and invalidates its response epoch, so delayed results cannot overwrite the chosen date. The client sends its IANA timezone; server boundaries handle 23/25-hour DST days. Placement bypasses browsing caches, checks the exact accepted bookmaker and requires explicit changed-price acceptance.
+
+All 20 ESPN slugs were independently queried and matched to returned league metadata. Empty dates do not prove unavailable competitions. Evidence: `docs/soccer-coverage-v1.3.0.json`. A read-only probe of the actual built Worker found 21 genuine completed fixtures across six competitions on November 29 and 11 fixtures across two competitions on December 1; ten of those future cup fixtures had no moneyline and remained visible. No ledger operations occurred during those probes. See `docs/worker-soccer-live-v1.3.0.json`.
+
+Soccer settlement reads the first and second period's goals, including ESPN's observed ordered `displayValue` half-score arrays. It excludes subsequent extra-time and shootout periods, recognizes final AET/penalty statuses only with verifiable half scores, and leaves missing/ambiguous regulation results unresolved. Every new competition shares this rule; historical MLS uses it too. D1 identity, schema/migrations, existing records, hourly job and MCP tool contracts are unchanged. The optional Node edition now also supports distinct-game parlays with durable legs.
+
+`docs/SOCCER_MATCH_CENTRE.md` documents the data flow, source/asset limits, verification and release procedure. **No qualifying completely free, account/key/subscription-free bet365 source was verified.** Sampled ESPN moneylines were labeled DraftKings (soccer) and Draft Kings (US sports), not bet365. ESPN remains the source. A complete explicitly named bet365 three-way quote is preferred if ESPN ever supplies one; missing markets are never synthesized. See `docs/BET365_FINDINGS.md`.
+
+The app references feed-supplied ESPN CDN crest/logo URLs for private identification, with generated initial fallbacks and Unicode flags. It does not bundle those trademark assets, claim ownership, or infer a redistribution license from public accessibility. Missing/disallowed images fall back; no paid assets or bookmaker scraping are used.
+
+PWA shell cache is `paperbet-shell-v1.3.0`; account/feed APIs are never cached offline. Old service workers activate after prior clients close, preserving in-flight slips. Physical iPhone/Safari, native calendar, image loading, Home Screen update/persistence and visual viewport checks remain unverified: this environment lacks the Sites preview/browser infrastructure. Automated UI markup and async navigation checks are not substituted for browser certification.
+
 ## Run the optional Node edition
 
 Requires Node.js 24 or later. No npm dependencies or installation required.

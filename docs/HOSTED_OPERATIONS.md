@@ -22,13 +22,13 @@ The private service endpoint `POST /api/admin/settle` is an alternative to the M
 
 ## Source and limits
 
-ESPN's public endpoint has no key, contracted availability, source-price timestamp guarantee or redistribution license implied by accessibility. Markets are shown only when actual complete published moneyline outcomes exist. Soccer requires an explicit draw price. Prices are rechecked before acceptance; changes require a new explicit action. Retrieval timestamps are not bookmaker freshness guarantees. Date coverage is today through seven days ahead, fetched by UTC day; unavailable daily pages fail the whole league rather than silently claiming full coverage.
+ESPN's public endpoint has no key, contracted availability, source-price timestamp guarantee or redistribution license implied by accessibility. Soccer fixtures remain visible without odds, with disabled price controls; only complete pregame moneylines permit betting. Other sports retain the existing filtering. Soccer requires an explicit draw price. Prices are rechecked before acceptance; changes require a new explicit action. Retrieval timestamps are not bookmaker freshness guarantees. Soccer date coverage uses the selected device-local date, fetching only intersecting UTC day(s). Individual competition/day failures return partial results and clear errors. Other sports retain their eight-day upcoming browse.
 
 The checked coverage table is a momentary observation, not a promise of future markets. Sports-season and bookmaker coverage vary. Actual NBA summary parsing is independently observed. Soccer extra-time ambiguity and exceptional abandonment/rescheduling rules stay unresolved. No real money, prizes or bookmaker access are involved.
 
 ## Parlay ledger
 
-Migration 0002 adds per-leg records without changing previous wagers or balances. Placement batches parent plus legs under one transaction and one existing debit trigger. Settlement stores each actual final against its original event and period, then conditionally pays the parent once. The hourly updater handles both singles and leg IDs; interruption recovery aggregates ready tickets on the next run. Combined virtual odds multiply the published singles; no same-game pricing is inferred. The optional Node edition remains single-only.
+Migration 0002 adds per-leg records without changing previous wagers or balances. Placement batches parent plus legs under one transaction and one existing debit trigger. Settlement stores each actual final against its original event and period, then conditionally pays the parent once. The hourly updater handles both singles and leg IDs; interruption recovery aggregates ready tickets on the next run. Combined virtual odds multiply the published singles; no same-game pricing is inferred. The optional Node edition also supports persistent distinct-game parlays as of v1.3.0.
 
 ## Checks and deployment
 

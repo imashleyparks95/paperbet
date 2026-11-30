@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-11-30T05:42:56.982Z",
+  "source": "Built production Worker / real ESPN; no ledger operations",
+  "observations": [
+    {
+      "date": "2026-11-29",
+      "status": 200,
+      "elapsedMs": 763,
+      "competitionsChecked": 20,
+      "groups": [
+        {
+          "name": "English Premier League",
+          "priority": 1,
+          "fixtures": 6,
+          "bettable": 0
+        },
+        {
+          "name": "Spanish La Liga",
+          "priority": 2,
+          "fixtures": 4,
+          "bettable": 0
+        },
+        {
+          "name": "Italian Serie A",
+          "priority": 3,
+          "fixtures": 4,
+          "bettable": 0
+        },
+        {
+          "name": "German Bundesliga",
+          "priority": 4,
+          "fixtures": 3,
+          "bettable": 0
+        },
+        {
+          "name": "French Ligue 1",
+          "priority": 5,
+          "fixtures": 3,
+          "bettable": 0
+        },
+        {
+          "name": "EFL Championship",
+          "priority": 6,
+          "fixtures": 1,
+          "bettable": 0
+        }
+      ],
+      "errors": [],
+      "fixtures": 21,
+      "bettable": 0,
+      "bookmakers": [],
+      "dbCalls": 0
+    },
+    {
+      "date": "2026-12-01",
+      "status": 200,
+      "elapsedMs": 519,
+      "competitionsChecked": 20,
+      "groups": [
+        {
+          "name": "English Premier League",
+          "priority": 1,
+          "fixtures": 1,
+          "bettable": 1
+        },
+        {
+          "name": "Copa del Rey",
+          "priority": 11,
+          "fixtures": 10,
+          "bettable": 0
+        }
+      ],
+      "errors": [],
+      "fixtures": 11,
+      "bettable": 1,
+      "bookmakers": [
+        "DraftKings"
+      ],
+      "dbCalls": 0
+    }
+  ]
+}

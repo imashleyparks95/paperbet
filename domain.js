@@ -1,9 +1,12 @@
+import {soccerCompetitions} from './soccer.js';
 export const leagues = [
  ['americanfootball_nfl','NFL','Football','including_overtime'],['americanfootball_ncaaf','College football','Football','including_overtime'],
  ['basketball_nba','NBA','Basketball','including_overtime'],['basketball_ncaab','College basketball','Basketball','including_overtime'],
  ['baseball_mlb','MLB','Baseball','including_extra_innings'],['icehockey_nhl','NHL','Hockey','including_shootout'],
  ...[['soccer_epl','Premier League'],['soccer_uefa_champs_league','Champions League'],['soccer_spain_la_liga','La Liga'],['soccer_germany_bundesliga','Bundesliga'],['soccer_italy_serie_a','Serie A'],['soccer_france_ligue_one','Ligue 1'],['soccer_usa_mls','MLS']].map(([k,n])=>[k,n,'Soccer','regulation_90'])
 ].map(([key,name,sport,period])=>({key,name,sport,period}));
+for(const c of soccerCompetitions){const i=leagues.findIndex(l=>l.key===c.key);if(i>=0)leagues[i]={...leagues[i],...c};else leagues.push(c);}
+export function acceptedMarket(e){return {key:'h2h',period:e.period,providerEventId:e.providerEventId||e.id||e.event_id,bookmakerKey:e.bookmakerKey,bookmaker:e.bookmaker,source:e.source,homeId:e.homeId,awayId:e.awayId,outcomes:e.outcomes};}
 export function american(decimal) { return decimal>=2 ? Math.round((decimal-1)*100) : Math.round(-100/(decimal-1)); }
 export function returns(stake,decimal) { if(!Number.isSafeInteger(stake)||stake<=0||!Number.isFinite(decimal)||decimal<=1) throw Error('Invalid stake or odds');const payout=Math.round(stake*decimal);if(!Number.isSafeInteger(payout))throw Error('Potential return exceeds supported limits');return payout; }
 export function parlayOdds(legs){if(!Array.isArray(legs)||legs.length<2||legs.length>8)throw Error('Choose 2–8 legs from different games');if(new Set(legs.map(l=>l.event_id||l.event?.id)).size!==legs.length)throw Error('Only one selection per game is allowed; same-game parlays are not supported');const price=legs.reduce((n,l)=>{const d=l.odds??l.outcome?.price;if(!Number.isFinite(d)||d<=1)throw Error('Invalid parlay odds');return n*d;},1);if(!Number.isFinite(price))throw Error('Invalid parlay odds');return price;}

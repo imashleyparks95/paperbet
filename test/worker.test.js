@@ -88,3 +88,14 @@ test('HTTP parlay rechecks every leg and requires explicit acceptance; job polls
  await new D1Store(db).q('UPDATE bet_legs SET start=?',Date.now()-1000).run();await settleHosted(new D1Store(db),p);
  assert.deepEqual(seen.sort(),['test-parlay-1','test-parlay-2']);const state=await(await req('state')).json();assert.equal(state.session.balance,108000);assert.equal(state.bets[0].legs.length,2);db.db.close();
 });
+test('Worker soccer daily endpoint groups competitions without ledger writes and isolates feed failures',async()=>{
+ const db=new SQLiteD1(),s=new D1Store(db),before=await s.all('SELECT * FROM sessions');const p={source:'Test only',fixtures:async(c,w)=>{if(c.slug==='eng.1')throw Error('Test outage');return {events:c.slug==='uefa.champions'?[{...event(),league:c.key,start:w.start+3600000}]:[]};}};
+ const r=await handle(new Request('https://paperbet.test/api/soccer?date=2026-12-01&timezone=Pacific%2FKiritimati&batch=0',{headers:{'oai-authenticated-user-id':'test'}}),{DB:db},{},p);const data=await r.json();assert.equal(r.status,200);assert.equal(data.competitions.length,5);assert.equal(data.competitions[0].key,'soccer_uefa_champs_league');assert.equal(data.competitions[0].events.length,1);assert.match(data.competitions[1].error,/outage/);assert.deepEqual(await s.all('SELECT * FROM sessions'),before);db.db.close();
+});
+test('new soccer competition singles and cross-competition D1 parlays settle regulation results exactly once',async()=>{
+ const db=new SQLiteD1(),s=new D1Store(db),a=await s.active('soccer');const competitions=['soccer_fa_cup','soccer_uefa_conference_league'];const legs=competitions.map((league,i)=>{const e={...event(),id:'soccer-test-'+i,league,sport:'Soccer',period:'regulation_90',outcomes:[{id:'draw',name:'Draw',price:3.2},{id:'h',name:'Fixture Home',price:2.5},{id:'a',name:'Fixture Away',price:2.5}]};return {event:e,outcome:e.outcomes[0]};});
+ await s.place('soccer','single-soccer',legs[0].event,legs[0].outcome,1000,'journal',a.id);const ticket=await s.placeParlay('soccer','cross-competition',legs,1000,'journal',a.id);assert.equal((await s.active('soccer')).balance,98000);
+ for(const l of legs){const r={...final(),id:l.event.id,sport_key:l.event.league,period:'unverified_period',scores:[{name:'Fixture Home',score:'4'},{name:'Fixture Away',score:'3'}]};await s.settle(r,'Test extra-time ambiguity');}assert.equal((await s.active('soccer')).balance,98000);
+ for(const l of legs){const r={...final(),id:l.event.id,sport_key:l.event.league,period:'regulation_90',scores:[{name:'Fixture Home',score:'1'},{name:'Fixture Away',score:'1'}]};await s.settle(r,'Test regulation');await s.settle(r,'Test retry');}
+ assert.equal((await s.active('soccer')).balance,98000+3200+Math.round(1000*ticket.odds));assert.equal((await s.snapshot('soccer')).bets.length,2);assert.equal((await s.all("SELECT * FROM transactions WHERE kind='settlement'")).length,2);db.db.close();
+});

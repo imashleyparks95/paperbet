@@ -1,6 +1,6 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json domain.js store.js provider.js espn.js server.js ./
+COPY package.json domain.js soccer.js store.js provider.js espn.js server.js ./
 COPY public ./public
 RUN mkdir -p /data && chown node:node /data
 USER node
