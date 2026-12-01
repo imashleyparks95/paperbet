@@ -1,4 +1,10 @@
-# Current update: PaperBet v1.3.4
+# Current layout patch: PaperBet v1.3.5
+
+The older `.soccer-teams>div>span{flex:1}` rule accidentally stretched fallback crest spans into ovals and compressed team names/forms. It is removed. Team rows now use a fixed 25px crest grid column, flexible name/form column and independent score column, with identical fixed bounds for images and initials. Narrow screens hide only the redundant form-direction caption; newest-result underlining remains. No data, betting or settlement behavior changed, and no migration is needed. All 64 tests and both builds pass. Browser preview infrastructure is unavailable, so physical Safari rendering remains unverified. Keep using the same existing private Site, D1 and hourly settlement integration. Older release details below are historical.
+
+---
+
+# Historical update: PaperBet v1.3.4
 
 Current main adds real soccer recent-form W/D/L badges below both teams (oldest left, newest underlined on the right), explicit Home/Away labels on fixture cards, compact and expanded slips, and saved bet matchups. Neutral venues remain explicit. Raw ESPN form direction was verified against dated Coventry/Ipswich result records; evidence is in docs/team-form-observation-v1.3.4.json. Missing form stays unavailable, and no extra browsing requests are added. This is a current feed snapshot, not a historical pre-kickoff reconstruction.
 

@@ -2,6 +2,10 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.5 — compact fixture layout correction
+
+Removed the old direct-span flex-growth selector that expanded missing-crest initials into wide ovals and compressed the home team's name/form. Team rows now use fixed 25px crest cells, a shrinkable name/form column and a separate score column. Real crests and fallback initials share identical size constraints. Long names wrap in their own column; on very narrow screens the redundant Latest-right caption is hidden while the newest-result underline remains. No fixture, odds, form, betting or ledger logic changed. Versioned shell assets ensure the CSS refreshes. Existing 64 tests and both builds pass; physical Safari visual verification remains unverified.
+
 ## v1.3.4 — recent form and explicit Home/Away
 
 Each soccer team now shows up to five genuine W/D/L results from ESPN's scoreboard `form` field. Green W = win, grey D = draw, red L = loss. The display is oldest-to-newest, with the latest result underlined on the right. The newest-first source convention was verified against the dated `lastFiveGames` records for Coventry City and Ipswich Town, including a non-palindromic away-team sequence. Minimal source evidence is in `docs/team-form-observation-v1.3.4.json`. No extra per-team or per-match requests are needed for normal browsing.
