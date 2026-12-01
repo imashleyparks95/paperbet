@@ -36,19 +36,19 @@ export function espnWatchListings(c){
 export class ESPNProvider {
  constructor({fetcher=(...args)=>fetch(...args),sharedCache=globalThis.caches?.default}={}){this.fetcher=fetcher;this.key=true;this.source='ESPN public scoreboard';this.cache=new Map();this.inflight=new Map();this.quota=null;this.blockedUntil=0;this.activeRequests=0;this.queue=[];this.sharedCache=sharedCache;}
  async limited(fn){if(this.activeRequests>=4)await new Promise(resolve=>this.queue.push(resolve));else this.activeRequests++;try{return await fn();}finally{const next=this.queue.shift();if(next)next();else this.activeRequests--;}}
- async request(path,ttl=45000){
+ async request(path,ttl=45000,{shared=true}={}){
   const old=this.cache.get(path);if(ttl>0&&old&&Date.now()-old.at<ttl)return old.data;
   const flightKey=(ttl===0?'verify:':'browse:')+path;if(this.inflight.has(flightKey))return this.inflight.get(flightKey);
   if(Date.now()<this.blockedUntil)throw Error('Public sports feed rate-limited. Please try again later.');
   const promise=this.limited(async()=>{const url='https://site.api.espn.com/apis/site/v2/sports/'+path;
-   if(ttl>0&&this.sharedCache){try{const saved=await this.sharedCache.match(url);if(saved){const data=await saved.json();if(Date.now()-data._retrievedAt<ttl){this.cache.set(path,{data,at:data._retrievedAt});return data;}}}catch{}}
+   if(ttl>0&&shared&&this.sharedCache){try{const saved=await this.sharedCache.match(url);if(saved){const data=await saved.json();if(Date.now()-data._retrievedAt<ttl){this.cache.set(path,{data,at:data._retrievedAt});return data;}}}catch{}}
    if(Date.now()<this.blockedUntil)throw Error('Public sports feed rate-limited. Please try again later.');
    const r=await this.fetcher(url,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json','Cache-Control':'no-cache'}});
    if(!r.ok){if(r.status===429)this.blockedUntil=Date.now()+60000;throw Error('Public sports feed unavailable ('+r.status+')');}
    if(Number(r.headers.get('age')||0)>120)throw Error('Public feed response is stale; betting unavailable');
    const data=await r.json();data._retrievedAt=Date.now();this.cache.set(path,{data,at:data._retrievedAt});
    if(this.cache.size>240)this.cache.delete(this.cache.keys().next().value);
-   if(ttl>0&&this.sharedCache)try{await this.sharedCache.put(url,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json','Cache-Control':'public,max-age=45'}}));}catch{}
+   if(ttl>0&&shared&&this.sharedCache)try{await this.sharedCache.put(url,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json','Cache-Control':'public,max-age='+Math.max(1,Math.floor(ttl/1000))}}));}catch{}
    return data;
   }).finally(()=>this.inflight.delete(flightKey));this.inflight.set(flightKey,promise);return promise;
  }

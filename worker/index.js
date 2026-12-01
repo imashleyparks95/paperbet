@@ -1,3 +1,4 @@
+import {suggestedLeg} from '../suggestions.js';
 import {soccerBatch,soccerCompetitions,dailySportBatch} from '../soccer.js';
 import {ESPNProvider} from '../espn.js';
 import {stakeCents,leagues,parlayOdds} from '../domain.js';
@@ -61,12 +62,13 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.12',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.4.0',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
   if(url.pathname==='/api/state'&&request.method==='GET')return send({...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});
   if(url.pathname==='/api/soccer'&&request.method==='GET')return send(await soccerBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch'),fresh:url.searchParams.get('refresh')==='1'}));
   if(url.pathname==='/api/daily'&&request.method==='GET')return send(await dailySportBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',sport:url.searchParams.get('sport'),fresh:url.searchParams.get('refresh')==='1'}));
+  if(url.pathname==='/api/suggestions'&&request.method==='GET')return send(await suggestedLeg(p,url.searchParams.get('league'),url.searchParams.get('event')));
   if(url.pathname==='/api/events'&&request.method==='GET'){const events=await p.events(url.searchParams.get('league'));return send({events,source:p.source,fetchedAt:Date.now(),coverage:p.coverage});}
   if(url.pathname==='/api/bets'&&request.method==='POST'){
    if(!/^[\w-]{16,100}$/.test(body.requestId||''))throw Error('Valid request identifier required');

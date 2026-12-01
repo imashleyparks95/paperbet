@@ -1,3 +1,4 @@
+import {suggestedLeg} from './suggestions.js';
 import {soccerBatch,soccerCompetitions,dailySportBatch} from './soccer.js';
 import http from 'node:http';
 import {readFileSync,mkdirSync} from 'node:fs';
@@ -24,6 +25,7 @@ export function createApp({store=new Store(process.env.DATABASE_PATH||resolve(ro
  if(url.pathname==='/api/leagues'&&req.method==='GET')return send(res,200,{leagues:provider.key?await provider.sports():leagues,soccerCompetitions,configured:!!provider.key});
  if(url.pathname==='/api/soccer'&&req.method==='GET')return send(res,200,await soccerBatch(provider,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch'),fresh:url.searchParams.get('refresh')==='1'}));
  if(url.pathname==='/api/daily'&&req.method==='GET')return send(res,200,await dailySportBatch(provider,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',sport:url.searchParams.get('sport'),fresh:url.searchParams.get('refresh')==='1'}));
+ if(url.pathname==='/api/suggestions'&&req.method==='GET')return send(res,200,await suggestedLeg(provider,url.searchParams.get('league'),url.searchParams.get('event')));
  if(url.pathname==='/api/events'&&req.method==='GET')return send(res,200,{events:await provider.events(url.searchParams.get('league')),source:provider.source||'The Odds API',fetchedAt:Date.now()});
  if(url.pathname==='/api/bets'&&req.method==='POST'){if(!/^[\w-]{16,100}$/.test(body.requestId||''))throw Error('Valid request identifier required');const duplicate=store.duplicate(user,body.requestId);if(duplicate)return send(res,200,{bet:duplicate});const stake=stakeCents(body.stake);if(body.legs!==undefined){
  if(!Array.isArray(body.legs)||body.legs.length<2||body.legs.length>8)throw Error('Choose 2–8 legs from different games');if(new Set(body.legs.map(l=>l.eventId)).size!==body.legs.length)throw Error('Same-game parlays are not supported');

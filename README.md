@@ -1,3 +1,15 @@
+# PaperBet v1.4.0 — Suggested Legs
+
+Adds on-demand soccer suggestions and per-match research with all-competition past and upcoming schedules, home/away and goal records, sampled opponent form, rest/congestion, cup/aggregate cautions and attributed BBC Sport/Guardian headlines. Show reasoning, sources, sample coverage and missing information; withhold weak/unsupported picks. Provider-listed starting XIs appear when available, but complete injury/suspension coverage is not claimed. This is an uncalibrated form heuristic, not a win-probability or value model. See docs/suggested-legs.md for exact methodology, sources, safeguards and limits.
+
+Find suggested legs checks up to six available fixtures, two analyses at once. Research this match covers any eligible featured soccer fixture. Add leg to slip uses existing singles/parlays and fresh-odds acceptance. No automated bets or ledger changes. Node/Worker share the feature, with controlled requests and serialized context/news caches. PWA shell v1.4.0.
+
+Validation: 85 automated tests pass, both production builds pass, and the bundled Worker parses. Real-feed research of Coventry City/Ipswich confirmed both teams’ ten-result samples, upcoming fixtures and three-opponent samples; news feeds were available but contained no matching headlines. Physical iPhone verification remains outstanding. No migrations, data resets, project/database replacements, access-policy or hourly settlement changes.
+
+Branch main. Exact release SHA is the commit containing this entry (git log -1 --format=%H). Build Node then Worker last; package .openai/hosting.json, dist/server/index.js and existing drizzle migrations; push this exact source to GitHub and the existing Sites source branch. Deploy only to appgprj_6ae649c281f88191908046279dd1e693 at https://paperbet-parks.diladiop.chatgpt.site, preserving D1, owner-private access and installed plugin.
+
+---
+
 # PaperBet v1.3.12 — Current live scores
 
 Pending live singles and parlay legs show current ESPN scores with explicit Home/Away names and retrieval time. Scores follow provider event IDs and competitor homeAway roles, preserve actual zero scores, support scalar/object scoreboard values, and never substitute zero for missing data. Missing scores show Current score unavailable. Uses existing one-minute/foreground status refresh and shared cached requests; no extra provider calls, migrations or settlement changes. Both Node and Worker updated through shared provider/UI.
