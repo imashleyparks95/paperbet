@@ -2,6 +2,14 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.3 — seven additional soccer competitions
+
+Featured soccer coverage now includes 27 unique competitions. Added Turkish Süper Lig, Portuguese Primeira Liga (Liga Portugal Betclic), Dutch Eredivisie, DFB-Pokal, Coppa Italia, Supercoppa Italiana and Coupe de France. The original 20 retain their exact priority, with Champions League first. Existing screenshot competitions were retained without duplicates; Liga Portugal Betclic is the same competition as Primeira Liga.
+
+All seven new ESPN endpoints were checked on December 1, 2026 and returned matching league metadata; evidence is in `docs/league-expansion-v1.3.3.json`. The selected date contained four DFB-Pokal games and one Coppa Italia game. Empty dates do not mean a league is unsupported, and fixture support does not guarantee moneyline availability. Prices remain locked when unavailable.
+
+Soccer batching and loading counters derive from the catalogue instead of a fixed 20/four-batch limit. The sixth batch holds the final two additions, and today's all-sport overview checks all 27 soccer competitions plus the existing six other-sport leagues. Source mappings, regulation-time settlement and the accepted 2-goal practice rule extend through the same shared registry. No schema, identity, bankroll, old bets, plugin or scheduler changes. Both build targets and 58 automated tests pass. Physical iPhone verification remains outstanding.
+
 ## v1.3.2 — quick slip, 2-goal practice payouts and settled results
 
 Tap a genuine price to open a compact persistent bottom slip. Enter a virtual wager and press Place Bet without an extra review step. Additional distinct games automatically turn the same draft into a parlay with updated leg count and combined odds. Tap the summary to expand all selections, individual prices, match details and optional journal. Tapping a selected price removes it; choosing another outcome in the same game replaces the existing leg. Draft values survive routine fixture refreshes. Stale prices still require explicit changed-price acceptance before placing.

@@ -19,7 +19,14 @@ export const soccerCompetitions = [
  ['soccer_copa_america','Copa América','conmebol.america','🌎'],
  ['soccer_concacaf_gold_cup','CONCACAF Gold Cup','concacaf.gold','🌎'],
  ['soccer_fa_community_shield','FA Community Shield','eng.charity','🏴\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}'],
- ['soccer_uefa_super_cup','UEFA Super Cup','uefa.super_cup','🇪🇺']
+ ['soccer_uefa_super_cup','UEFA Super Cup','uefa.super_cup','🇪🇺'],
+ ['soccer_turkey_super_league','Turkish Süper Lig','tur.1','🇹🇷'],
+ ['soccer_portugal_primeira_liga','Primeira Liga (Liga Portugal Betclic)','por.1','🇵🇹'],
+ ['soccer_netherlands_eredivisie','Dutch Eredivisie','ned.1','🇳🇱'],
+ ['soccer_germany_dfb_pokal','DFB-Pokal','ger.dfb_pokal','🇩🇪'],
+ ['soccer_italy_coppa_italia','Coppa Italia','ita.coppa_italia','🇮🇹'],
+ ['soccer_italy_supercoppa','Supercoppa Italiana','ita.super_cup','🇮🇹'],
+ ['soccer_france_coupe_de_france','Coupe de France','fra.coupe_de_france','🇫🇷']
 ].map(([key,name,slug,flag],priority)=>({key,name,slug,flag,priority,sport:'Soccer',period:'regulation_90'}));
 export function soccerWindow(selectedDate,timeZone='UTC'){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(selectedDate||'')||!Number.isFinite(Date.parse(selectedDate))||new Date(selectedDate).toISOString().slice(0,10)!==selectedDate)throw Error('Invalid fixture date');
@@ -33,11 +40,11 @@ export function soccerWindow(selectedDate,timeZone='UTC'){
 }
 export async function soccerBatch(provider,{date,timeZone='UTC',batch=null,fresh=false}={}){
  if(typeof provider.fixtures!=='function')throw Error('Daily soccer fixtures are unavailable with this data source');
- const window=soccerWindow(date,timeZone);if(batch!==null&&!/^[0-3]$/.test(String(batch)))throw Error('Invalid competition batch');
+ const window=soccerWindow(date,timeZone);if(batch!==null&&(!/^\d+$/.test(String(batch))||!Number.isSafeInteger(Number(batch))||Number(batch)>=Math.ceil(soccerCompetitions.length/5)))throw Error('Invalid competition batch');
  const list=batch===null?soccerCompetitions:soccerCompetitions.slice(Number(batch)*5,Number(batch)*5+5);
  // Each Worker request owns its limiter and in-flight promises. Cached response data is shared.
  const competitions=await Promise.all(list.map(async c=>{try{const page=await provider.fixtures(c,window,{fresh});return {...c,...page};}catch(e){return {...c,events:[],error:String(e.message),unavailable:true};}}));
- return {date,timeZone,competitions,source:provider.source,fetchedAt:Date.now(),partial:competitions.some(c=>c.error)};
+ return {date,timeZone,competitions,totalCompetitions:soccerCompetitions.length,totalBatches:Math.ceil(soccerCompetitions.length/5),source:provider.source,fetchedAt:Date.now(),partial:competitions.some(c=>c.error)};
 }
 
 // Daily Home overview: same fixture/market rules, grouped in the requested sport order.
@@ -49,7 +56,7 @@ export const dailyCompetitions=[
  ['basketball_ncaab','College basketball','basketball/mens-college-basketball','Basketball','including_overtime'],
  ['icehockey_nhl','NHL','hockey/nhl','Hockey','including_shootout'],
  ['baseball_mlb','MLB','baseball/mlb','Baseball','including_extra_innings']
-].map(([key,name,path,sport,period],i)=>({key,name,slug:path.split('/')[1],sport,period,priority:20+i,flag:{Football:'🏈',Basketball:'🏀',Hockey:'🏒',Baseball:'⚾'}[sport]}));
+].map(([key,name,path,sport,period],i)=>({key,name,slug:path.split('/')[1],sport,period,priority:soccerCompetitions.length+i,flag:{Football:'🏈',Basketball:'🏀',Hockey:'🏒',Baseball:'⚾'}[sport]}));
 export async function dailySportBatch(provider,{date,timeZone='UTC',sport,fresh=false}={}){
  if(!dailySportOrder.slice(1).includes(sport))throw Error('Unsupported daily sport');
  if(typeof provider.fixtures!=='function')throw Error('Daily fixtures unavailable for this source');

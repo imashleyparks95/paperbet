@@ -1,4 +1,12 @@
-# Current update: PaperBet v1.3.2
+# Current update: PaperBet v1.3.3
+
+Current main adds seven verified ESPN soccer competitions, bringing the featured total to 27: Turkish Süper Lig (`tur.1`), Portuguese Primeira Liga / Liga Portugal Betclic (`por.1`), Dutch Eredivisie (`ned.1`), DFB-Pokal (`ger.dfb_pokal`), Coppa Italia (`ita.coppa_italia`), Supercoppa Italiana (`ita.super_cup`) and Coupe de France (`fra.coupe_de_france`). Existing competitions are not duplicated. The original 20 keep their priority. Six five-competition batches now include all 27; loading counters derive from the returned catalogue.
+
+58 tests and both builds pass. Endpoint identity evidence is in docs/league-expansion-v1.3.3.json; fixture availability and odds vary by date. Preserve the current quick slip, accepted 2-goal practice rules, regulation-only settlement, owner-private Sites project appgprj_6ae649c281f88191908046279dd1e693, D1 records and hourly plugin integration. No migration is needed. Build the hosted Worker last. Older SHA/version records below are historical, not the current release. Physical iPhone verification remains outstanding.
+
+---
+
+# Historical update: PaperBet v1.3.2
 
 The current `main` update replaces separate single/parlay modals with one compact bottom slip: first selection is a single; additional games update leg count and odds; tapping the summary expands every leg and price. The wager field and Place Bet action are directly accessible. Existing real-price checks, changed-price confirmation and idempotent ledger are preserved.
 

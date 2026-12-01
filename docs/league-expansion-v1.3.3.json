@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-01T17:23:08.266906+00:00",
+  "competitions": [
+    {
+      "name": "Turkish S\u00fcper Lig",
+      "slug": "tur.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Turkish Super Lig",
+      "reportedSlug": "tur.1",
+      "verified": true,
+      "fixtures": 0
+    },
+    {
+      "name": "Portuguese Primeira Liga (Liga Portugal Betclic)",
+      "slug": "por.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Portuguese Primeira Liga",
+      "reportedSlug": "por.1",
+      "verified": true,
+      "fixtures": 0
+    },
+    {
+      "name": "Dutch Eredivisie",
+      "slug": "ned.1",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Dutch Eredivisie",
+      "reportedSlug": "ned.1",
+      "verified": true,
+      "fixtures": 0
+    },
+    {
+      "name": "DFB-Pokal",
+      "slug": "ger.dfb_pokal",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "German Cup",
+      "reportedSlug": "ger.dfb_pokal",
+      "verified": true,
+      "fixtures": 4
+    },
+    {
+      "name": "Coppa Italia",
+      "slug": "ita.coppa_italia",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Coppa Italia",
+      "reportedSlug": "ita.coppa_italia",
+      "verified": true,
+      "fixtures": 1
+    },
+    {
+      "name": "Supercoppa Italiana",
+      "slug": "ita.super_cup",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.super_cup/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Italian Supercoppa",
+      "reportedSlug": "ita.super_cup",
+      "verified": true,
+      "fixtures": 0
+    },
+    {
+      "name": "Coupe de France",
+      "slug": "fra.coupe_de_france",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/scoreboard?dates=20261201&limit=1000",
+      "httpStatus": 200,
+      "reportedName": "Coupe de France",
+      "reportedSlug": "fra.coupe_de_france",
+      "verified": true,
+      "fixtures": 0
+    }
+  ]
+}
