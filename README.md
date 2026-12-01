@@ -2,6 +2,10 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.7 — Open includes live bets
+
+My Bets → Open now includes scheduled/open, live and unresolved wagers. Live remains a separate subset view, while Settled contains only won/lost/voided wagers. All Bets continues including every status. No bet statuses, bankrolls, payout rules or stored records are changed. All 64 existing tests and both builds pass.
+
 ## v1.3.6 — iPhone Home Screen top safe area
 
 The application shell now reserves the iPhone's `safe-area-inset-top` plus 12px before the header. Small installed PWAs use a minimum 44px status-bar buffer if iOS reports zero inset. Sticky date controls and expanded dialogs respect the same protected area, and a noninteractive background strip keeps scrolled content out of the status area visually. Versioned assets/PWA cache are 1.3.6. All 64 existing tests and both builds pass; physical iPhone verification remains outstanding. No user data or betting logic changes.

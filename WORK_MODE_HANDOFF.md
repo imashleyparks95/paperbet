@@ -1,4 +1,10 @@
-# Current safe-area patch: PaperBet v1.3.6
+# Current filter patch: PaperBet v1.3.7
+
+Open now includes open, live and unresolved wagers, including live parlays. Live is still independently filterable, Settled remains won/lost/void only, and All Bets remains unfiltered. This changes only presentation, not stored statuses or settlement. All 64 tests and both builds pass. No migration or reset. Keep the current existing private Site, D1 and scheduler; older release notes below are historical.
+
+---
+
+# Historical safe-area patch: PaperBet v1.3.6
 
 Adds a top buffer based on safe-area-inset-top plus 12px, with a 44px minimum inset fallback for small installed PWAs. Sticky dates and dialog maximum heights respect the protected top region. The background strip is noninteractive. App/PWA assets are versioned 1.3.6. All 64 tests and both builds pass, but physical Home Screen/status-bar verification remains outstanding. No migrations, ledger changes or replacement project. Prior release notes below are historical.
 
