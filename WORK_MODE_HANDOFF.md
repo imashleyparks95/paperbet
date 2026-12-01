@@ -1,4 +1,10 @@
-# Current filter patch: PaperBet v1.3.7
+# Current navigation update: PaperBet v1.3.8
+
+Adds the active-session available virtual balance above the existing four bottom tabs on every section. It uses state.session.balance and updates through existing server refreshes; archived-session filters do not change its meaning. Shared navigation-height CSS offsets the quick slip and drawer above the new row, respecting safe-area insets. All 64 tests and both builds pass. No migration, ledger change, source/account change or additional balance polling. Prior release details below are historical; physical iPhone verification remains outstanding.
+
+---
+
+# Historical filter patch: PaperBet v1.3.7
 
 Open now includes open, live and unresolved wagers, including live parlays. Live is still independently filterable, Settled remains won/lost/void only, and All Bets remains unfiltered. This changes only presentation, not stored statuses or settlement. All 64 tests and both builds pass. No migration or reset. Keep the current existing private Site, D1 and scheduler; older release notes below are historical.
 

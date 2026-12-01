@@ -2,6 +2,10 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.8 — bottom navigation balance
+
+The active practice session's available virtual balance is now displayed above the four bottom navigation tabs on every app section. It reads the existing server-state balance, including after accepted wagers, resets and settlement refreshes. Archived stats filters do not replace it with an old session's balance. Navigation, quick slip and expanded drawer share the updated bottom-height variable so the balance row does not overlap placement controls. No extra requests, ledger edits or schema changes. All 64 tests and both builds pass; physical iPhone verification remains outstanding.
+
 ## v1.3.7 — Open includes live bets
 
 My Bets → Open now includes scheduled/open, live and unresolved wagers. Live remains a separate subset view, while Settled contains only won/lost/voided wagers. All Bets continues including every status. No bet statuses, bankrolls, payout rules or stored records are changed. All 64 existing tests and both builds pass.
