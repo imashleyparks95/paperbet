@@ -61,7 +61,7 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.5',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.3.6',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
   if(url.pathname==='/api/state'&&request.method==='GET')return send({...await store.snapshot(user,Object.fromEntries(url.searchParams)),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});

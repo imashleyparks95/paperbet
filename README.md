@@ -2,6 +2,10 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.6 — iPhone Home Screen top safe area
+
+The application shell now reserves the iPhone's `safe-area-inset-top` plus 12px before the header. Small installed PWAs use a minimum 44px status-bar buffer if iOS reports zero inset. Sticky date controls and expanded dialogs respect the same protected area, and a noninteractive background strip keeps scrolled content out of the status area visually. Versioned assets/PWA cache are 1.3.6. All 64 existing tests and both builds pass; physical iPhone verification remains outstanding. No user data or betting logic changes.
+
 ## v1.3.5 — compact fixture layout correction
 
 Removed the old direct-span flex-growth selector that expanded missing-crest initials into wide ovals and compressed the home team's name/form. Team rows now use fixed 25px crest cells, a shrinkable name/form column and a separate score column. Real crests and fallback initials share identical size constraints. Long names wrap in their own column; on very narrow screens the redundant Latest-right caption is hidden while the newest-result underline remains. No fixture, odds, form, betting or ledger logic changed. Versioned shell assets ensure the CSS refreshes. Existing 64 tests and both builds pass; physical Safari visual verification remains unverified.

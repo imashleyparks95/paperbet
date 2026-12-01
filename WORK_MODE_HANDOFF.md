@@ -1,4 +1,10 @@
-# Current layout patch: PaperBet v1.3.5
+# Current safe-area patch: PaperBet v1.3.6
+
+Adds a top buffer based on safe-area-inset-top plus 12px, with a 44px minimum inset fallback for small installed PWAs. Sticky dates and dialog maximum heights respect the protected top region. The background strip is noninteractive. App/PWA assets are versioned 1.3.6. All 64 tests and both builds pass, but physical Home Screen/status-bar verification remains outstanding. No migrations, ledger changes or replacement project. Prior release notes below are historical.
+
+---
+
+# Historical layout patch: PaperBet v1.3.5
 
 The older `.soccer-teams>div>span{flex:1}` rule accidentally stretched fallback crest spans into ovals and compressed team names/forms. It is removed. Team rows now use a fixed 25px crest grid column, flexible name/form column and independent score column, with identical fixed bounds for images and initials. Narrow screens hide only the redundant form-direction caption; newest-result underlining remains. No data, betting or settlement behavior changed, and no migration is needed. All 64 tests and both builds pass. Browser preview infrastructure is unavailable, so physical Safari rendering remains unverified. Keep using the same existing private Site, D1 and hourly settlement integration. Older release details below are historical.
 
