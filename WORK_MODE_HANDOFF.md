@@ -1,3 +1,11 @@
+# PaperBet v1.4.1 — Suggested Legs recovery
+
+News-feed outages no longer veto otherwise eligible form-based suggestions: these show an explicit results/schedule-only coverage warning. Actual relevant availability headlines, insufficient results and aggregate-context safeguards still withhold picks. RSS cache-read failures now fall through to a genuine feed fetch; source failures include safe HTTP/timeout diagnostics. Existing negative context cache entries are invalidated by form-v2 keys. No fabricated news or weakened financial checks.
+
+Research more games advances beyond the first six; skipped-match reasons appear in Suggested Legs instead of leaving an unexplained empty panel. All 88 automated tests pass; Node and Worker builds pass. Physical iPhone verification outstanding. No migration or bankroll/settlement changes. Branch main; exact source SHA is this release commit (git log -1 --format=%H). Deploy the Worker artifact to the existing private project appgprj_6ae649c281f88191908046279dd1e693, keeping D1, URL, plugin and scheduler.
+
+---
+
 # PaperBet v1.4.0 — Suggested Legs
 
 Adds on-demand soccer suggestions and per-match research with all-competition past and upcoming schedules, home/away and goal records, sampled opponent form, rest/congestion, cup/aggregate cautions and attributed BBC Sport/Guardian headlines. Show reasoning, sources, sample coverage and missing information; withhold weak/unsupported picks. Provider-listed starting XIs appear when available, but complete injury/suspension coverage is not claimed. This is an uncalibrated form heuristic, not a win-probability or value model. See docs/suggested-legs.md for exact methodology, sources, safeguards and limits.
