@@ -22,6 +22,11 @@ export function regulationGoalTimeline(competition,scores,keyEvents){
  return {verified:true,leaders,goals,source:'ESPN summary keyEvents; verified regulation period totals'};
 }
 
+// ESPN scoreboard form is newest-first; dated summary results verify this convention.
+export function soccerRecentForm(value){
+ if(typeof value!=='string'||!/^[WDL]{1,20}$/i.test(value))return [];
+ return value.toUpperCase().slice(0,5).split('').reverse();
+}
 export class ESPNProvider {
  constructor({fetcher=(...args)=>fetch(...args),sharedCache=globalThis.caches?.default}={}){this.fetcher=fetcher;this.key=true;this.source='ESPN public scoreboard';this.cache=new Map();this.inflight=new Map();this.quota=null;this.blockedUntil=0;this.activeRequests=0;this.queue=[];this.sharedCache=sharedCache;}
  async limited(fn){if(this.activeRequests>=4)await new Promise(resolve=>this.queue.push(resolve));else this.activeRequests++;try{return await fn();}finally{const next=this.queue.shift();if(next)next();else this.activeRequests--;}}
@@ -55,7 +60,7 @@ export class ESPNProvider {
   if(chosen&&l.sport==='Soccer')outcomes.push({id:'draw',name:'Draw',price:chosen.draw});
   const states={STATUS_POSTPONED:'postponed',STATUS_CANCELED:'canceled',STATUS_CANCELLED:'canceled',STATUS_SUSPENDED:'suspended',STATUS_ABANDONED:'abandoned',STATUS_DELAYED:'delayed'};
   const matchStatus=states[status?.name]||(status?.state==='post'?'final':status?.state==='in'?'live':scheduled?'scheduled':'unresolved');
-  return {id:'espn:'+day(start)+':'+raw.id,providerEventId:String(raw.id),league:l.key,leagueName:l.name,sport:l.sport,period:l.period,home:h.team.displayName,away:a.team.displayName,homeId:String(h.id),awayId:String(a.id),homeCrest:h.team.logo||h.team.logos?.[0]?.href||null,awayCrest:a.team.logo||a.team.logos?.[0]?.href||null,start,bookmaker:chosen?.o.provider?.name||null,bookmakerKey:chosen?String(chosen.o.provider?.id||'espn'):null,updated:retrievedAt,source:this.source,freshness:'retrieved',outcomes,status:matchStatus,statusText:status?.shortDetail||status?.description||matchStatus,bettable:scheduled&&start>Date.now()&&!!chosen,homeScore:status?.state!=='pre'?h.score:null,awayScore:status?.state!=='pre'?a.score:null};
+  return {id:'espn:'+day(start)+':'+raw.id,providerEventId:String(raw.id),league:l.key,leagueName:l.name,sport:l.sport,period:l.period,home:h.team.displayName,away:a.team.displayName,homeId:String(h.id),awayId:String(a.id),neutralSite:c.neutralSite===true,homeForm:l.sport==='Soccer'?soccerRecentForm(h.form):[],awayForm:l.sport==='Soccer'?soccerRecentForm(a.form):[],homeCrest:h.team.logo||h.team.logos?.[0]?.href||null,awayCrest:a.team.logo||a.team.logos?.[0]?.href||null,start,bookmaker:chosen?.o.provider?.name||null,bookmakerKey:chosen?String(chosen.o.provider?.id||'espn'):null,updated:retrievedAt,source:this.source,freshness:'retrieved',outcomes,status:matchStatus,statusText:status?.shortDetail||status?.description||matchStatus,bettable:scheduled&&start>Date.now()&&!!chosen,homeScore:status?.state!=='pre'?h.score:null,awayScore:status?.state!=='pre'?a.score:null};
  }
  async fixtures(competition,window,{fresh=false}={}){
   const pages=await Promise.allSettled(window.days.map(d=>this.request(paths[competition.key]+'/scoreboard?limit=1000&dates='+d,fresh?0:45000)));

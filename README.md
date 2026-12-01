@@ -2,6 +2,14 @@
 
 Independent, mobile-first virtual-money sportsbook. No Little Big Arcade source, assets, database, or deployment is used. No real deposits, withdrawals, purchases, or prizes.
 
+## v1.3.4 — recent form and explicit Home/Away
+
+Each soccer team now shows up to five genuine W/D/L results from ESPN's scoreboard `form` field. Green W = win, grey D = draw, red L = loss. The display is oldest-to-newest, with the latest result underlined on the right. The newest-first source convention was verified against the dated `lastFiveGames` records for Coventry City and Ipswich Town, including a non-palindromic away-team sequence. Minimal source evidence is in `docs/team-form-observation-v1.3.4.json`. No extra per-team or per-match requests are needed for normal browsing.
+
+These are the feed's recent-form snapshots at retrieval, not a reconstructed historical pre-kickoff dataset. A missing/invalid form string is labelled unavailable; fewer than five supplied results are shown without fabricated fillers. Home/Away comes from provider-designated competitor roles, independently of array order. Home is above Away on all fixture cards. The compact/expanded bet slip and My Bets explicitly label both roles. Neutral venues are distinguished from home advantage. New accepted market snapshots preserve the context without changing financial rules or rewriting historical wagers.
+
+All 64 automated tests and both builds pass. Existing balances, odds verification, 2-goal practice rules, parlays, D1 schema and hourly settlement integration remain unchanged. Physical iPhone rendering/touch checks remain unverified.
+
 ## v1.3.3 — seven additional soccer competitions
 
 Featured soccer coverage now includes 27 unique competitions. Added Turkish Süper Lig, Portuguese Primeira Liga (Liga Portugal Betclic), Dutch Eredivisie, DFB-Pokal, Coppa Italia, Supercoppa Italiana and Coupe de France. The original 20 retain their exact priority, with Champions League first. Existing screenshot competitions were retained without duplicates; Liga Portugal Betclic is the same competition as Primeira Liga.

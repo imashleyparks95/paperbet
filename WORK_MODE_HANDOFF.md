@@ -1,4 +1,12 @@
-# Current update: PaperBet v1.3.3
+# Current update: PaperBet v1.3.4
+
+Current main adds real soccer recent-form W/D/L badges below both teams (oldest left, newest underlined on the right), explicit Home/Away labels on fixture cards, compact and expanded slips, and saved bet matchups. Neutral venues remain explicit. Raw ESPN form direction was verified against dated Coventry/Ipswich result records; evidence is in docs/team-form-observation-v1.3.4.json. Missing form stays unavailable, and no extra browsing requests are added. This is a current feed snapshot, not a historical pre-kickoff reconstruction.
+
+64 tests and both builds pass; use build:worker last for the existing owner-private Sites project appgprj_6ae649c281f88191908046279dd1e693. No migration, reset, accepted-price change or settlement-rule change is required. Prior release details below are historical. Verify actual iPhone rendering separately; no physical-device certification is claimed.
+
+---
+
+# Historical update: PaperBet v1.3.3
 
 Current main adds seven verified ESPN soccer competitions, bringing the featured total to 27: Turkish Süper Lig (`tur.1`), Portuguese Primeira Liga / Liga Portugal Betclic (`por.1`), Dutch Eredivisie (`ned.1`), DFB-Pokal (`ger.dfb_pokal`), Coppa Italia (`ita.coppa_italia`), Supercoppa Italiana (`ita.super_cup`) and Coupe de France (`fra.coupe_de_france`). Existing competitions are not duplicated. The original 20 keep their priority. Six five-competition batches now include all 27; loading counters derive from the returned catalogue.
 
