@@ -1,3 +1,9 @@
+# PaperBet v1.4.2 — Fixture research only
+
+Removes the Suggested Legs section from Home/All sports and Soccer. Individual eligible soccer fixtures retain Research this fixture, with the same sourced research and existing slip integration. No backend, ledger, data, access-policy or settlement changes. PWA assets versioned 1.4.2. Existing 88 tests and both production builds pass; physical iPhone verification outstanding. Branch main; release SHA is this commit (git log -1 --format=%H). Deploy Worker to existing private project appgprj_6ae649c281f88191908046279dd1e693 preserving D1 and its scheduler.
+
+---
+
 # PaperBet v1.4.1 — Suggested Legs recovery
 
 News-feed outages no longer veto otherwise eligible form-based suggestions: these show an explicit results/schedule-only coverage warning. Actual relevant availability headlines, insufficient results and aggregate-context safeguards still withhold picks. RSS cache-read failures now fall through to a genuine feed fetch; source failures include safe HTTP/timeout diagnostics. Existing negative context cache entries are invalidated by form-v2 keys. No fabricated news or weakened financial checks.
