@@ -1,3 +1,11 @@
+# PaperBet v1.3.9 — Ways to watch
+
+Fixture cards show labels only: Paramount+, Peacock, USA (via Sling), or FMHY for other ESPN-listed broadcasters. Actual other channel names remain visible; FMHY is a user-defined label, not a verified broadcaster. No viewing links or additional feed requests. US geo listings are preferred; foreign listings are excluded, unspecified geography is identified, and missing listings show Not listed. Availability still requires checking the relevant app/subscription.
+
+Shared ESPN normalization updates both Node and hosted Worker. No database migrations or betting/settlement changes. Existing private Site, D1, balances, history and hourly job are preserved. Build Node then Worker (Worker last); deploy dist/server/index.js with existing .openai/hosting.json and migrations to appgprj_6ae649c281f88191908046279dd1e693. Branch: main; exact release SHA is the commit containing this entry (git log -1 --format=%H). Validation: all 67 automated tests pass; Node and Worker production builds pass. Physical iPhone verification remains outstanding.
+
+---
+
 # Current navigation update: PaperBet v1.3.8
 
 Adds the active-session available virtual balance above the existing four bottom tabs on every section. It uses state.session.balance and updates through existing server refreshes; archived-session filters do not change its meaning. Shared navigation-height CSS offsets the quick slip and drawer above the new row, respecting safe-area insets. All 64 tests and both builds pass. No migration, ledger change, source/account change or additional balance polling. Prior release details below are historical; physical iPhone verification remains outstanding.
