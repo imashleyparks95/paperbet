@@ -58,6 +58,8 @@ export class ESPNProvider {
   const pages=new Map();
   await Promise.all(pending.map(async b=>{try{const parsed=this.parseId(b.event_id);if(!paths[b.league])return;const key=b.league+':'+parsed.date;if(!pages.has(key))pages.set(key,this.request(paths[b.league]+'/scoreboard?limit=1000&dates='+parsed.date,30000).catch(()=>null));const data=await pages.get(key);const raw=data?.events?.find(e=>String(e.id)===parsed.id),status=raw?.competitions?.[0]?.status?.type||raw?.status?.type;
    if(!status)return;b.matchStatus=({STATUS_POSTPONED:'postponed',STATUS_CANCELED:'canceled',STATUS_CANCELLED:'canceled',STATUS_SUSPENDED:'suspended',STATUS_DELAYED:'delayed',STATUS_ABANDONED:'abandoned'})[status.name]||(status.state==='in'?'live':status.state==='post'?'final':'scheduled');b.liveCheckedAt=data._retrievedAt;b.matchStatusText=status.shortDetail||status.description||b.matchStatus;
+   if(b.matchStatus==='live'){const teams=raw.competitions?.[0]?.competitors||[],read=side=>{const t=teams.find(t=>t.homeAway===side),value=typeof t?.score==='object'?(t.score.displayValue??t.score.value):t?.score;return t?.team?.displayName&&/^\d+$/.test(String(value))?{name:t.team.displayName,score:String(value)}:null;};const home=read('home'),away=read('away');if(home&&away)b.liveScore={home,away};}
+
   }catch{}}));
   for(const b of snapshot.bets)if(b.legs?.length&&['open','live','unresolved'].includes(b.status)&&b.legs.some(l=>l.matchStatus==='live'))b.matchStatus='live';
   return snapshot;

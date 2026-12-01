@@ -1,3 +1,11 @@
+# PaperBet v1.3.12 — Current live scores
+
+Pending live singles and parlay legs show current ESPN scores with explicit Home/Away names and retrieval time. Scores follow provider event IDs and competitor homeAway roles, preserve actual zero scores, support scalar/object scoreboard values, and never substitute zero for missing data. Missing scores show Current score unavailable. Uses existing one-minute/foreground status refresh and shared cached requests; no extra provider calls, migrations or settlement changes. Both Node and Worker updated through shared provider/UI.
+
+Validation: 73 tests pass; Node and Worker production builds pass. Physical iPhone verification outstanding. Branch main; release SHA is the commit containing this note (git log -1 --format=%H). Deploy Worker artifact to existing private project appgprj_6ae649c281f88191908046279dd1e693, preserving its D1, URL and background job.
+
+---
+
 # PaperBet v1.3.11 — Live wager indicators
 
 My Bets refreshes pending singles and parlay legs from ESPN scoreboards independently of hourly settlement. Stable event IDs are matched; league/date requests coalesce and use the existing four-request limit and 30-second cache. Confirmed in-progress matches show red LIVE dots and match detail; their pending parent parlays appear in Live and Open. No live inference from kickoff alone. Missing feeds preserve ledger states; final/canceled results do not trigger payment through this display path. Match status refreshes with state each minute, on navigation and on app foregrounding. Both Node and Worker use the same provider method.
