@@ -1,3 +1,9 @@
+# PaperBet v1.3.10 — USA broadcaster aliases
+
+ESPN's USA Net (plus USA, USA Network and HD variants) now displays USA (via Sling). Other broadcasters retain their separate FMHY grouping. Labels only; no links, rights guesses, database changes or migrations. Existing private Site and data preserved. Validation: 68 tests and both production builds pass. Physical iPhone verification outstanding. Branch main; release SHA: git log -1 --format=%H for this release commit. Deploy the Worker artifact to existing project appgprj_6ae649c281f88191908046279dd1e693 using the existing configuration.
+
+---
+
 # PaperBet v1.3.9 — Ways to watch
 
 Fixture cards show labels only: Paramount+, Peacock, USA (via Sling), or FMHY for other ESPN-listed broadcasters. Actual other channel names remain visible; FMHY is a user-defined label, not a verified broadcaster. No viewing links or additional feed requests. US geo listings are preferred; foreign listings are excluded, unspecified geography is identified, and missing listings show Not listed. Availability still requires checking the relevant app/subscription.
