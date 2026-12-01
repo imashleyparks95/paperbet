@@ -1,3 +1,11 @@
+# PaperBet v1.3.11 — Live wager indicators
+
+My Bets refreshes pending singles and parlay legs from ESPN scoreboards independently of hourly settlement. Stable event IDs are matched; league/date requests coalesce and use the existing four-request limit and 30-second cache. Confirmed in-progress matches show red LIVE dots and match detail; their pending parent parlays appear in Live and Open. No live inference from kickoff alone. Missing feeds preserve ledger states; final/canceled results do not trigger payment through this display path. Match status refreshes with state each minute, on navigation and on app foregrounding. Both Node and Worker use the same provider method.
+
+Verified genuine ESPN event 401936401 (Racing Santander at Reus FC Reddis) was STATUS_FIRST_HALF / in at 11 minutes on December 1, 2026. All 71 tests and both production builds pass. No migrations, bankroll or settlement changes. Physical iPhone verification outstanding. Branch main; release SHA is the commit containing this note (git log -1 --format=%H). Build Node then Worker last and deploy Worker artifact to existing private project appgprj_6ae649c281f88191908046279dd1e693, keeping its D1 and hourly job.
+
+---
+
 # PaperBet v1.3.10 — USA broadcaster aliases
 
 ESPN's USA Net (plus USA, USA Network and HD variants) now displays USA (via Sling). Other broadcasters retain their separate FMHY grouping. Labels only; no links, rights guesses, database changes or migrations. Existing private Site and data preserved. Validation: 68 tests and both production builds pass. Physical iPhone verification outstanding. Branch main; release SHA: git log -1 --format=%H for this release commit. Deploy the Worker artifact to existing project appgprj_6ae649c281f88191908046279dd1e693 using the existing configuration.
