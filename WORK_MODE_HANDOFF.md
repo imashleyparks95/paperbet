@@ -1,3 +1,13 @@
+# PaperBet v1.4.4 — Live two-goal settlement and active recovery
+
+Verifies a live regulation goal timeline against current summary scores, stable team/event IDs, scoring event IDs and ordering, excluding extra time, shootouts, incomplete totals and ambiguous VAR. An accepted soccerTwoUp team selection can now settle Won during regulation when it reaches a verified two-goal lead. Singles pay once and parlay legs can win before the ticket finishes. Live evidence is labelled as the score at payout, not a final result. No live losses or speculative results are introduced.
+
+Hosted state refresh now retries up to four due events for the signed-in user, including archived sessions, with a 30-second per-event gate, existing settlement lease and idempotent ledger writes. Existing browser polling runs each minute and on foregrounding. My Bets gains Refresh results to retry immediately. Node state refresh also checks settlement with throttling. Background hourly task and plugin remain intact; this is not continuous server push or sub-minute background scheduling. Stoppage-time goals sharing capped seconds use explicit added minutes or distinct wallclock timestamps; ambiguous ties stay unverified. Unknown evidence still cannot be replaced by fabricated wins or losses.
+
+Validation: 96 tests and both builds pass, including live wins, no duplicate credits, early-winning parlay legs, incomplete/VAR/extra-time rejection and stoppage ordering. Physical iPhone verification outstanding. No migrations, resets, source-policy or deployment replacements. Branch main, exact SHA is this release commit (git log -1 --format=%H). Deploy Worker to existing private project appgprj_6ae649c281f88191908046279dd1e693 with D1/plugin/scheduler retained; run settlement afterward for due events. Prior notes below are historical.
+
+---
+
 # PaperBet v1.4.3 — Headed goals and settlement evidence
 
 Recognizes ESPN's verified goal---header scoring event type. The real December 8 Aston Villa/PSG (401915286, 1–1) and Bayern/Slavia (401915284, 3–5) summaries reproduce the issue: headed goals previously made otherwise complete regulation timelines fail verification. Archived source fixtures and tests verify neither selected PSG nor Bayern attained a two-goal lead. End-of-regulation, goal IDs, team IDs, score totals, ordering and ambiguous-VAR checks remain required. A team with fewer than two verified regulation goals cannot have attained a two-goal lead and can settle normally without a full timeline. Accepted prices/rules unchanged.

@@ -6,17 +6,17 @@ import {D1Store} from './d1-store.js';
 const ASSETS = {}; // Build embeds the existing public/ files here.
 const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://a.espncdn.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store',...extra}});
-export async function settleHosted(store,p=new ESPNProvider()){
+export async function settleHosted(store,p=new ESPNProvider(),{user,force=false}={}){
  const now=Date.now();const lease=await store.q("INSERT INTO jobs VALUES('settlement',?) ON CONFLICT(key) DO UPDATE SET lease_until=excluded.lease_until WHERE lease_until<? RETURNING key",now+120000,now).first();
  if(!lease)return {busy:true};
  let checked=0,errors=[];
  try{
-  const pending=await store.dueEvents(now);
+  const pending=user?await store.userDueEvents(user,now,force):await store.dueEvents(now);
   for(let i=0;i<pending.length;i+=4)await Promise.all(pending.slice(i,i+4).map(async b=>{try{for(const r of await p.scores(b.league,[b.event_id]))await store.settle(r,p.source);checked++;}catch(e){errors.push(b.league+': '+e.message);}finally{await store.markChecked(b.event_id,b.league);}}));
   await store.recoverParlays();
-  const remaining={n:(await store.dueEvents()).length};
+  const remaining={n:(user?await store.userDueEvents(user):await store.dueEvents()).length};
   const health={checkedAt:Date.now(),checked,remaining:remaining.n,error:errors.length?errors.join('; '):null,cadence:'Cloud task hourly; retries on next run; no browser required'};
-  await store.q('INSERT INTO health VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value','settlement',JSON.stringify(health)).run();return health;
+  if(!user)await store.q('INSERT INTO health VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value','settlement',JSON.stringify(health)).run();return health;
  }finally{await store.q("UPDATE jobs SET lease_until=0 WHERE key='settlement'").run();}
 }
 async function identity(request,secret){
@@ -62,9 +62,9 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.4.3',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.4.4',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
-  if(url.pathname==='/api/state'&&request.method==='GET')return send({...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/state'&&request.method==='GET'){const resultCheck=await settleHosted(store,p,{user,force:url.searchParams.get('results')==='refresh'});return send({resultCheck,...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});}
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});
   if(url.pathname==='/api/soccer'&&request.method==='GET')return send(await soccerBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch'),fresh:url.searchParams.get('refresh')==='1'}));
   if(url.pathname==='/api/daily'&&request.method==='GET')return send(await dailySportBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',sport:url.searchParams.get('sport'),fresh:url.searchParams.get('refresh')==='1'}));

@@ -21,6 +21,12 @@ export function stakeCents(value){ if(!/^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/.test
 export function decide(bet,result){
  if(result.id!==bet.event_id||result.sport_key!==bet.league) return null;
  if(['canceled','abandoned','voided'].includes(result.status)&&result.authoritative===true&&result.voidConfirmed===true) return {status:'void',payout:bet.stake};
+ let accepted={};try{accepted=typeof bet.market==='string'?JSON.parse(bet.market):bet.market||{};}catch{}
+ if(result.status==='live'&&result.authoritative===true&&result.period==='regulation_90'&&bet.period==='regulation_90'&&accepted.soccerTwoUp===true&&bet.selection!=='Draw'&&result.regulationTimeline?.verified===true&&result.regulationTimeline.scope==='live_regulation'){
+ const selectedId=bet.selection===bet.home?accepted.homeId:bet.selection===bet.away?accepted.awayId:null;
+ if([bet.home,bet.away].includes(bet.selection)&&result.regulationTimeline.leaders?.some(t=>selectedId?String(t.teamId)===String(selectedId):t.teamName===bet.selection))return {status:'won',payout:returns(bet.stake,bet.odds),reason:'two_goal_lead'};
+ return null;
+ }
  if(!result.completed||result.status!=='final'||result.period!==bet.period||!result.authoritative) return null;
  if(!Array.isArray(result.scores)||result.scores.length!==2)return null;
  const home=result.scores.find(s=>s.name===bet.home),away=result.scores.find(s=>s.name===bet.away);

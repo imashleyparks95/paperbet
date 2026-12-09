@@ -20,6 +20,13 @@ export class D1Store {
    UNION ALL SELECT event_id,league,checked_at FROM bet_legs WHERE status IN ('open','live','unresolved') AND start<=? AND checked_at<?
   ) GROUP BY event_id,league ORDER BY last_checked LIMIT 20`,now,now-240000,now,now-240000);
  }
+ async userDueEvents(user,now=Date.now(),force=false){
+  const cutoff=force?now:now-30000;
+  return this.all(`SELECT event_id,league,MIN(checked_at) last_checked FROM (
+   SELECT event_id,league,checked_at FROM bets WHERE user_id=? AND league<>'parlay' AND status IN ('open','live','unresolved') AND start<=? AND checked_at<?
+   UNION ALL SELECT l.event_id,l.league,l.checked_at FROM bet_legs l JOIN bets b ON b.id=l.bet_id WHERE b.user_id=? AND l.status IN ('open','live','unresolved') AND l.start<=? AND l.checked_at<?
+  ) GROUP BY event_id,league ORDER BY last_checked LIMIT 4`,user,now,cutoff,user,now,cutoff);
+ }
  async markChecked(eventId,league){await this.db.batch([this.q('UPDATE bets SET checked_at=? WHERE event_id=? AND league=?',Date.now(),eventId,league),this.q('UPDATE bet_legs SET checked_at=? WHERE event_id=? AND league=?',Date.now(),eventId,league)]);}
  async recoverParlays(){
   // Recover a Worker interruption between recording a final leg and paying its ticket.
