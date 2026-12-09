@@ -1,3 +1,11 @@
+# PaperBet v1.4.3 — Headed goals and settlement evidence
+
+Recognizes ESPN's verified goal---header scoring event type. The real December 8 Aston Villa/PSG (401915286, 1–1) and Bayern/Slavia (401915284, 3–5) summaries reproduce the issue: headed goals previously made otherwise complete regulation timelines fail verification. Archived source fixtures and tests verify neither selected PSG nor Bayern attained a two-goal lead. End-of-regulation, goal IDs, team IDs, score totals, ordering and ambiguous-VAR checks remain required. A team with fewer than two verified regulation goals cannot have attained a two-goal lead and can settle normally without a full timeline. Accepted prices/rules unchanged.
+
+Unresolved bets now display saved authoritative final scores; verified goal timelines show minutes and running scores, selected-team two-goal outcome and an ESPN match link. Unverified regulation totals remain explicitly labelled, never used to settle. No schema, balance reset, access policy or scheduler changes. Validation: 92 tests pass, including real-feed regressions and unresolved recovery without duplicate ledger entries; Node/Worker builds pass. Physical iPhone verification outstanding. Branch main; SHA is this release commit (git log -1 --format=%H). Deploy existing private project appgprj_6ae649c281f88191908046279dd1e693 preserving D1 and plugin; run the existing settlement tool afterward to retry due wagers.
+
+---
+
 # PaperBet v1.4.2 — Fixture research only
 
 Removes the Suggested Legs section from Home/All sports and Soccer. Individual eligible soccer fixtures retain Research this fixture, with the same sourced research and existing slip integration. No backend, ledger, data, access-policy or settlement changes. PWA assets versioned 1.4.2. Existing 88 tests and both production builds pass; physical iPhone verification outstanding. Branch main; release SHA is this commit (git log -1 --format=%H). Deploy Worker to existing private project appgprj_6ae649c281f88191908046279dd1e693 preserving D1 and its scheduler.

@@ -31,6 +31,8 @@ export function decide(bet,result){
  let market={};try{market=typeof bet.market==='string'?JSON.parse(bet.market):bet.market||{};}catch{}
  if(winner===bet.selection)return {status:'won',payout:returns(bet.stake,bet.odds),reason:'match_result'};
  if(market.soccerTwoUp===true&&bet.period==='regulation_90'&&bet.selection!=='Draw'){
+  // A team scoring fewer than two regulation goals cannot have led by two.
+  if(Number((bet.selection===bet.home?home:away).score)<2)return {status:'lost',payout:0,reason:'match_result'};
   if(result.regulationTimeline?.verified!==true)return null;
   if(result.regulationTimeline.leaders?.some(t=>t.teamName===bet.selection))return {status:'won',payout:returns(bet.stake,bet.odds),reason:'two_goal_lead'};
  }

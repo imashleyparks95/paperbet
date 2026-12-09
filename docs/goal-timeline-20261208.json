@@ -1,0 +1,2839 @@
+[
+  {
+    "providerEventId": "401915284",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+    "observedAt": "2026-12-09",
+    "summary": {
+      "header": {
+        "competitions": [
+          {
+            "id": "401915284",
+            "uid": "s:600~l:775~e:401915284~c:401915284",
+            "date": "2026-12-08T20:00Z",
+            "neutralSite": false,
+            "conferenceCompetition": false,
+            "boxscoreAvailable": true,
+            "commentaryAvailable": true,
+            "liveAvailable": false,
+            "onWatchESPN": false,
+            "recent": true,
+            "wallclockAvailable": true,
+            "boxscoreSource": "full",
+            "playByPlaySource": "full",
+            "competitors": [
+              {
+                "id": "132",
+                "uid": "s:600~t:132",
+                "order": 0,
+                "homeAway": "home",
+                "winner": false,
+                "advance": false,
+                "team": {
+                  "id": "132",
+                  "guid": "25b5e432-d3d2-939f-f73b-6e531a6fbd91",
+                  "uid": "s:600~t:132",
+                  "location": "Bayern Munich",
+                  "name": "Bayern Munich",
+                  "abbreviation": "MUN",
+                  "displayName": "Bayern Munich",
+                  "shortDisplayName": "Bayern",
+                  "color": "dc052d",
+                  "alternateColor": "1a1a1a",
+                  "logos": [
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "default"
+                      ],
+                      "lastUpdated": "2022-07-27T14:42Z"
+                    },
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/132.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "dark"
+                      ],
+                      "lastUpdated": "2022-07-27T14:43Z"
+                    }
+                  ],
+                  "groups": {
+                    "name": "League Phase"
+                  },
+                  "links": [
+                    {
+                      "rel": [
+                        "clubhouse",
+                        "desktop",
+                        "team"
+                      ],
+                      "href": "https://www.espn.com/soccer/club/_/id/132/bayern-munich",
+                      "text": "Clubhouse"
+                    }
+                  ],
+                  "form": "LWWDL"
+                },
+                "score": "3",
+                "linescores": [
+                  {
+                    "displayValue": "1"
+                  },
+                  {
+                    "displayValue": "2"
+                  }
+                ],
+                "record": [
+                  {
+                    "type": "total",
+                    "summary": "2-2-2",
+                    "displayValue": "2-2-2"
+                  },
+                  {
+                    "type": "points",
+                    "summary": "8",
+                    "displayValue": "8"
+                  }
+                ],
+                "possession": false
+              },
+              {
+                "id": "494",
+                "uid": "s:600~t:494",
+                "order": 1,
+                "homeAway": "away",
+                "winner": true,
+                "advance": true,
+                "team": {
+                  "id": "494",
+                  "guid": "6ec6dc2a-bfbf-3153-b180-ad67f340916b",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague",
+                  "shortDisplayName": "Slavia Prague",
+                  "color": "dc1f26",
+                  "alternateColor": "81c0ff",
+                  "logos": [
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "default"
+                      ],
+                      "lastUpdated": "2026-10-12T17:04Z"
+                    },
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/494.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "dark"
+                      ],
+                      "lastUpdated": "2026-10-12T17:05Z"
+                    }
+                  ],
+                  "groups": {
+                    "name": "League Phase"
+                  },
+                  "links": [
+                    {
+                      "rel": [
+                        "clubhouse",
+                        "desktop",
+                        "team"
+                      ],
+                      "href": "https://www.espn.com/soccer/club/_/id/494/slavia-prague",
+                      "text": "Clubhouse"
+                    }
+                  ],
+                  "form": "WLLDL"
+                },
+                "score": "5",
+                "linescores": [
+                  {
+                    "displayValue": "3"
+                  },
+                  {
+                    "displayValue": "2"
+                  }
+                ],
+                "record": [
+                  {
+                    "type": "total",
+                    "summary": "1-1-4",
+                    "displayValue": "1-1-4"
+                  },
+                  {
+                    "type": "points",
+                    "summary": "4",
+                    "displayValue": "4"
+                  }
+                ],
+                "possession": false
+              }
+            ],
+            "notes": [
+              {
+                "type": "event-ingest-note",
+                "date": "2026-12-09T07:08Z",
+                "text": "Slavia Prague advances.",
+                "source": "38"
+              }
+            ],
+            "status": {
+              "type": {
+                "id": "28",
+                "name": "STATUS_FULL_TIME",
+                "state": "post",
+                "completed": true,
+                "description": "Full Time",
+                "detail": "FT",
+                "shortDetail": "FT"
+              }
+            },
+            "broadcasts": [
+              {
+                "type": {
+                  "id": "4",
+                  "shortName": "STREAMING"
+                },
+                "market": {},
+                "media": {
+                  "shortName": "Paramount+"
+                },
+                "lang": "en",
+                "region": "us",
+                "isNational": false
+              }
+            ],
+            "details": [
+              {
+                "clock": {
+                  "value": 253.0,
+                  "displayValue": "5'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "132",
+                  "uid": "s:600~t:132",
+                  "location": "Bayern Munich",
+                  "name": "Bayern Munich",
+                  "abbreviation": "MUN",
+                  "displayName": "Bayern Munich"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "97111",
+                      "displayName": "Hiroki Ito",
+                      "shortName": "H. Ito",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/97111/hiroki-ito",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "359370",
+                      "displayName": "Aleksandar Pavlovic",
+                      "shortName": "A. Pavlovic",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/359370/aleksandar-pavlovic",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 1108.0,
+                  "displayValue": "19'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "494",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "335996",
+                      "displayName": "David Jur\u00e1sek",
+                      "shortName": "D. Jur\u00e1sek",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/335996/david-jurasek",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "410093",
+                      "displayName": "Wiktor Nowak",
+                      "shortName": "W. Nowak",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/410093/wiktor-nowak",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 2341.0,
+                  "displayValue": "40'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "494",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "3099524",
+                      "displayName": "Oskar Kubiak",
+                      "shortName": "O. Kubiak",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/3099524/oskar-kubiak",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "335996",
+                      "displayName": "David Jur\u00e1sek",
+                      "shortName": "D. Jur\u00e1sek",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/335996/david-jurasek",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 2700.0,
+                  "displayValue": "45'+1'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "494",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "335996",
+                      "displayName": "David Jur\u00e1sek",
+                      "shortName": "D. Jur\u00e1sek",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/335996/david-jurasek",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "249525",
+                      "displayName": "Michal Sad\u00edlek",
+                      "shortName": "M. Sad\u00edlek",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/249525/michal-sadilek",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 22.0,
+                  "displayValue": "1"
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 2936.0,
+                  "displayValue": "49'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "132",
+                  "uid": "s:600~t:132",
+                  "location": "Bayern Munich",
+                  "name": "Bayern Munich",
+                  "abbreviation": "MUN",
+                  "displayName": "Bayern Munich"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "402841",
+                      "displayName": "Lennart Karl",
+                      "shortName": "L. Karl",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/402841/lennart-karl",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "359370",
+                      "displayName": "Aleksandar Pavlovic",
+                      "shortName": "A. Pavlovic",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/359370/aleksandar-pavlovic",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 3795.0,
+                  "displayValue": "64'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "494",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "3099524",
+                      "displayName": "Oskar Kubiak",
+                      "shortName": "O. Kubiak",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/3099524/oskar-kubiak",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "335996",
+                      "displayName": "David Jur\u00e1sek",
+                      "shortName": "D. Jur\u00e1sek",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/335996/david-jurasek",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 4541.0,
+                  "displayValue": "76'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "132",
+                  "uid": "s:600~t:132",
+                  "location": "Bayern Munich",
+                  "name": "Bayern Munich",
+                  "abbreviation": "MUN",
+                  "displayName": "Bayern Munich"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "286831",
+                      "displayName": "Michael Olise",
+                      "shortName": "M. Olise",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/286831/michael-olise",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "190161",
+                      "displayName": "Joshua Kimmich",
+                      "shortName": "J. Kimmich",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/190161/joshua-kimmich",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 4658.0,
+                  "displayValue": "78'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "494",
+                  "uid": "s:600~t:494",
+                  "location": "Slavia Prague",
+                  "name": "Slavia Prague",
+                  "abbreviation": "SLP",
+                  "displayName": "Slavia Prague"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "418535",
+                      "displayName": "Mubarak Suleiman",
+                      "shortName": "M. Suleiman",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/418535/mubarak-suleiman",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "3098601",
+                      "displayName": "Emmanuel Dennis Ayaosi",
+                      "shortName": "E. Ayaosi",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/3098601/emmanuel-dennis-ayaosi",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              }
+            ],
+            "groups": {
+              "id": "1",
+              "name": "League Phase",
+              "abbreviation": "2026-27"
+            },
+            "isFinal": false,
+            "isThirdPlace": false,
+            "altGameNote": "UEFA Champions League, League Phase",
+            "boxscoreMinutes": false,
+            "shotMapAvailable": true
+          }
+        ]
+      },
+      "keyEvents": [
+        {
+          "id": "56218430",
+          "type": {
+            "id": "80",
+            "text": "Kickoff",
+            "type": "kickoff"
+          },
+          "text": "First Half begins.",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 0.0,
+            "displayValue": ""
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:00:09Z",
+          "shootout": false
+        },
+        {
+          "id": "56219409",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 1, Slavia Prague 0. Hiroki Ito (Bayern Munich) left footed shot from the left side of the box to the centre of the goal. Assisted by Aleksandar Pavlovic with a through ball.",
+          "shortText": "Hiroki Ito Goal",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 253.0,
+            "displayValue": "5'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "97111",
+                "displayName": "Hiroki Ito"
+              }
+            },
+            {
+              "athlete": {
+                "id": "359370",
+                "displayName": "Aleksandar Pavlovic"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:04:23Z",
+          "shootout": false,
+          "goalPositionY": 51.1,
+          "fieldPositionX": 90.9,
+          "fieldPositionY": 64.2,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 51.1
+        },
+        {
+          "id": "56223036",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 1, Slavia Prague 1. David Jur\u00e1sek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Wiktor Nowak.",
+          "shortText": "David Jur\u00e1sek Goal",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 1108.0,
+            "displayValue": "19'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "335996",
+                "displayName": "David Jur\u00e1sek"
+              }
+            },
+            {
+              "athlete": {
+                "id": "410093",
+                "displayName": "Wiktor Nowak"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:18:38Z",
+          "shootout": false,
+          "goalPositionY": 47.6,
+          "fieldPositionX": 88.6,
+          "fieldPositionY": 70.1,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 47.6
+        },
+        {
+          "id": "56227223",
+          "type": {
+            "id": "137",
+            "text": "Goal - Header",
+            "type": "goal---header"
+          },
+          "text": "Goal! Bayern Munich 1, Slavia Prague 2. Oskar Kubiak (Slavia Prague) header from the centre of the box to the high centre of the goal. Assisted by David Jur\u00e1sek with a cross.",
+          "shortText": "Oskar Kubiak Goal - Header",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2341.0,
+            "displayValue": "40'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "3099524",
+                "displayName": "Oskar Kubiak"
+              }
+            },
+            {
+              "athlete": {
+                "id": "335996",
+                "displayName": "David Jur\u00e1sek"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:39:11Z",
+          "shootout": false,
+          "goalPositionY": 51.6,
+          "fieldPositionX": 92.7,
+          "fieldPositionY": 42.3,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 51.6
+        },
+        {
+          "id": "56227600",
+          "type": {
+            "id": "129",
+            "text": "Start Delay",
+            "type": "start-delay"
+          },
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2492.0,
+            "displayValue": "42'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:41:43Z",
+          "shootout": false
+        },
+        {
+          "id": "56227602",
+          "type": {
+            "id": "130",
+            "text": "End Delay",
+            "type": "end-delay"
+          },
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2502.0,
+            "displayValue": "42'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:41:52Z",
+          "shootout": false
+        },
+        {
+          "id": "56228134",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 1, Slavia Prague 3. David Jur\u00e1sek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Michal Sad\u00edlek.",
+          "shortText": "David Jur\u00e1sek Goal",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'+1'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "335996",
+                "displayName": "David Jur\u00e1sek"
+              }
+            },
+            {
+              "athlete": {
+                "id": "249525",
+                "displayName": "Michal Sad\u00edlek"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:45:32Z",
+          "shootout": false,
+          "goalPositionY": 47.6,
+          "fieldPositionX": 83.4,
+          "fieldPositionY": 68.4,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 47.6
+        },
+        {
+          "id": "56228280",
+          "type": {
+            "id": "81",
+            "text": "Halftime",
+            "type": "halftime"
+          },
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'+3'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:47:31Z",
+          "shootout": false
+        },
+        {
+          "id": "56229796",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Bayern Munich. Nathaniel Brown replaces Hiroki Ito.",
+          "shortText": "Nathaniel Brown Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "120829",
+                "displayName": "Nathaniel Brown"
+              }
+            },
+            {
+              "athlete": {
+                "id": "97111",
+                "displayName": "Hiroki Ito"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:02:28Z",
+          "shootout": false
+        },
+        {
+          "id": "56229850",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Tom Bischof.",
+          "shortText": "Noah Codjo-Evora Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "3104145",
+                "displayName": "Noah Codjo-Evora"
+              }
+            },
+            {
+              "athlete": {
+                "id": "324660",
+                "displayName": "Tom Bischof"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:02:28Z",
+          "shootout": false
+        },
+        {
+          "id": "56229849",
+          "type": {
+            "id": "82",
+            "text": "Start 2nd Half",
+            "type": "start-2nd-half"
+          },
+          "text": "Second Half begins Bayern Munich 1, Slavia Prague 3.",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:03:25Z",
+          "shootout": false
+        },
+        {
+          "id": "56230862",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 2, Slavia Prague 3. Lennart Karl (Bayern Munich) left footed shot from the centre of the box to the bottom left corner. Assisted by Aleksandar Pavlovic.",
+          "shortText": "Lennart Karl Goal",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2936.0,
+            "displayValue": "49'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "402841",
+                "displayName": "Lennart Karl"
+              }
+            },
+            {
+              "athlete": {
+                "id": "359370",
+                "displayName": "Aleksandar Pavlovic"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:07:21Z",
+          "shootout": false,
+          "goalPositionY": 54.6,
+          "fieldPositionX": 88.0,
+          "fieldPositionY": 46.6,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 54.6
+        },
+        {
+          "id": "56234057",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 2, Slavia Prague 4. Oskar Kubiak (Slavia Prague) left footed shot from the centre of the box to the bottom right corner. Assisted by David Jur\u00e1sek with a cross following a fast break.",
+          "shortText": "Oskar Kubiak Goal",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3795.0,
+            "displayValue": "64'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "3099524",
+                "displayName": "Oskar Kubiak"
+              }
+            },
+            {
+              "athlete": {
+                "id": "335996",
+                "displayName": "David Jur\u00e1sek"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:21:41Z",
+          "shootout": false,
+          "goalPositionY": 46.0,
+          "fieldPositionX": 92.0,
+          "fieldPositionY": 53.0,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 46.0
+        },
+        {
+          "id": "56234717",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Slavia Prague. Pavel Kacor replaces Oskar Kubiak.",
+          "shortText": "Pavel Kacor Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3982.0,
+            "displayValue": "67'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "420913",
+                "displayName": "Pavel Kacor"
+              }
+            },
+            {
+              "athlete": {
+                "id": "3099524",
+                "displayName": "Oskar Kubiak"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:24:48Z",
+          "shootout": false
+        },
+        {
+          "id": "56235026",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Slavia Prague. Mikul\u00e1s Konecny replaces Tom\u00e1s Vlcek.",
+          "shortText": "Mikul\u00e1s Konecny Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3994.0,
+            "displayValue": "67'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "352303",
+                "displayName": "Mikul\u00e1s Konecny"
+              }
+            },
+            {
+              "athlete": {
+                "id": "283008",
+                "displayName": "Tom\u00e1s Vlcek"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:25:00Z",
+          "shootout": false
+        },
+        {
+          "id": "56235366",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Bayern Munich. Alphonso Davies replaces Josip Stanisic.",
+          "shortText": "Alphonso Davies Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4122.0,
+            "displayValue": "69'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "236721",
+                "displayName": "Alphonso Davies"
+              }
+            },
+            {
+              "athlete": {
+                "id": "276329",
+                "displayName": "Josip Stanisic"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:27:07Z",
+          "shootout": false
+        },
+        {
+          "id": "56236650",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 3, Slavia Prague 4. Michael Olise (Bayern Munich) left footed shot from outside the box to the top left corner. Assisted by Joshua Kimmich following a corner.Goal confirmed following VAR Review.",
+          "shortText": "Michael Olise Goal",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4541.0,
+            "displayValue": "76'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "286831",
+                "displayName": "Michael Olise"
+              }
+            },
+            {
+              "athlete": {
+                "id": "190161",
+                "displayName": "Joshua Kimmich"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:34:07Z",
+          "shootout": false,
+          "goalPositionY": 52.8,
+          "fieldPositionX": 79.1,
+          "fieldPositionY": 39.1,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 52.8
+        },
+        {
+          "id": "56236794",
+          "type": {
+            "id": "129",
+            "text": "Start Delay",
+            "type": "start-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4543.0,
+            "displayValue": "76'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:34:09Z",
+          "shootout": false
+        },
+        {
+          "id": "56237025",
+          "type": {
+            "id": "130",
+            "text": "End Delay",
+            "type": "end-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4645.0,
+            "displayValue": "78'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "132",
+            "displayName": "Bayern Munich"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:35:51Z",
+          "shootout": false
+        },
+        {
+          "id": "56237036",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Bayern Munich 3, Slavia Prague 5. Mubarak Suleiman (Slavia Prague) left footed shot from the centre of the box to the bottom left corner. Assisted by Emmanuel Ayaosi.",
+          "shortText": "Mubarak Suleiman Goal",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4658.0,
+            "displayValue": "78'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "418535",
+                "displayName": "Mubarak Suleiman"
+              }
+            },
+            {
+              "athlete": {
+                "id": "3098601",
+                "displayName": "Emmanuel Dennis Ayaosi"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:36:03Z",
+          "shootout": false,
+          "goalPositionY": 52.6,
+          "fieldPositionX": 85.9,
+          "fieldPositionY": 54.2,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 52.6
+        },
+        {
+          "id": "56238260",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Slavia Prague. Samuel Isife replaces David Jur\u00e1sek.",
+          "shortText": "Samuel Isife Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5106.0,
+            "displayValue": "86'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "417931",
+                "displayName": "Samuel Isife"
+              }
+            },
+            {
+              "athlete": {
+                "id": "335996",
+                "displayName": "David Jur\u00e1sek"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:43:32Z",
+          "shootout": false
+        },
+        {
+          "id": "56238740",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Slavia Prague. Ivan Schranz replaces Mubarak Suleiman.",
+          "shortText": "Ivan Schranz Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5356.0,
+            "displayValue": "90'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "175766",
+                "displayName": "Ivan Schranz"
+              }
+            },
+            {
+              "athlete": {
+                "id": "418535",
+                "displayName": "Mubarak Suleiman"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:47:42Z",
+          "shootout": false
+        },
+        {
+          "id": "56238886",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Slavia Prague. Mojm\u00edr Chytil replaces Emmanuel Ayaosi.",
+          "shortText": "Mojm\u00edr Chytil Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5365.0,
+            "displayValue": "90'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "494",
+            "displayName": "Slavia Prague"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "343733",
+                "displayName": "Mojm\u00edr Chytil"
+              }
+            },
+            {
+              "athlete": {
+                "id": "3098601",
+                "displayName": "Emmanuel Dennis Ayaosi"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:47:51Z",
+          "shootout": false
+        },
+        {
+          "id": "56239252",
+          "type": {
+            "id": "83",
+            "text": "End Regular Time",
+            "type": "end-regular-time"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5400.0,
+            "displayValue": "90'+4'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:51:40Z",
+          "shootout": false
+        }
+      ]
+    }
+  },
+  {
+    "providerEventId": "401915286",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915286",
+    "observedAt": "2026-12-09",
+    "summary": {
+      "header": {
+        "competitions": [
+          {
+            "id": "401915286",
+            "uid": "s:600~l:775~e:401915286~c:401915286",
+            "date": "2026-12-08T20:00Z",
+            "neutralSite": false,
+            "conferenceCompetition": false,
+            "boxscoreAvailable": true,
+            "commentaryAvailable": true,
+            "liveAvailable": false,
+            "onWatchESPN": false,
+            "recent": true,
+            "wallclockAvailable": true,
+            "boxscoreSource": "full",
+            "playByPlaySource": "full",
+            "competitors": [
+              {
+                "id": "362",
+                "uid": "s:600~t:362",
+                "order": 0,
+                "homeAway": "home",
+                "winner": false,
+                "team": {
+                  "id": "362",
+                  "guid": "610557ff-e870-ea0e-a3b2-8244df325d22",
+                  "uid": "s:600~t:362",
+                  "location": "Aston Villa",
+                  "name": "Aston Villa",
+                  "nickname": "Aston Villa",
+                  "abbreviation": "AVL",
+                  "displayName": "Aston Villa",
+                  "shortDisplayName": "Aston Villa",
+                  "color": "660e36",
+                  "alternateColor": "000000",
+                  "logos": [
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "default"
+                      ],
+                      "lastUpdated": "2025-03-21T13:31Z"
+                    },
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/362.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "dark"
+                      ],
+                      "lastUpdated": "2025-03-21T13:31Z"
+                    }
+                  ],
+                  "groups": {
+                    "name": "League Phase"
+                  },
+                  "links": [
+                    {
+                      "rel": [
+                        "clubhouse",
+                        "desktop",
+                        "team"
+                      ],
+                      "href": "https://www.espn.com/soccer/club/_/id/362/aston-villa",
+                      "text": "Clubhouse"
+                    }
+                  ],
+                  "form": "DDWDL"
+                },
+                "score": "1",
+                "linescores": [
+                  {
+                    "displayValue": "1"
+                  },
+                  {
+                    "displayValue": "0"
+                  }
+                ],
+                "record": [
+                  {
+                    "type": "total",
+                    "summary": "3-1-2",
+                    "displayValue": "3-1-2"
+                  },
+                  {
+                    "type": "points",
+                    "summary": "10",
+                    "displayValue": "10"
+                  }
+                ],
+                "possession": false
+              },
+              {
+                "id": "160",
+                "uid": "s:600~t:160",
+                "order": 1,
+                "homeAway": "away",
+                "winner": false,
+                "team": {
+                  "id": "160",
+                  "guid": "79843c9e-0fe0-63b4-b591-9affc0dbd517",
+                  "uid": "s:600~t:160",
+                  "location": "Paris Saint-Germain",
+                  "name": "Paris Saint-Germain",
+                  "abbreviation": "PSG",
+                  "displayName": "Paris Saint-Germain",
+                  "shortDisplayName": "PSG",
+                  "color": "011F68",
+                  "alternateColor": "ffffff",
+                  "logos": [
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "default"
+                      ],
+                      "lastUpdated": "2019-05-08T16:07Z"
+                    },
+                    {
+                      "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png",
+                      "width": 500,
+                      "height": 500,
+                      "alt": "",
+                      "rel": [
+                        "full",
+                        "dark"
+                      ],
+                      "lastUpdated": "2019-05-08T16:07Z"
+                    }
+                  ],
+                  "groups": {
+                    "name": "League Phase"
+                  },
+                  "links": [
+                    {
+                      "rel": [
+                        "clubhouse",
+                        "desktop",
+                        "team"
+                      ],
+                      "href": "https://www.espn.com/soccer/club/_/id/160/paris-saint-germain",
+                      "text": "Clubhouse"
+                    }
+                  ],
+                  "form": "DWWDW"
+                },
+                "score": "1",
+                "linescores": [
+                  {
+                    "displayValue": "0"
+                  },
+                  {
+                    "displayValue": "1"
+                  }
+                ],
+                "record": [
+                  {
+                    "type": "total",
+                    "summary": "4-2-0",
+                    "displayValue": "4-2-0"
+                  },
+                  {
+                    "type": "points",
+                    "summary": "14",
+                    "displayValue": "14"
+                  }
+                ],
+                "possession": false
+              }
+            ],
+            "notes": [],
+            "status": {
+              "type": {
+                "id": "28",
+                "name": "STATUS_FULL_TIME",
+                "state": "post",
+                "completed": true,
+                "description": "Full Time",
+                "detail": "FT",
+                "shortDetail": "FT"
+              }
+            },
+            "broadcasts": [
+              {
+                "type": {
+                  "id": "4",
+                  "shortName": "STREAMING"
+                },
+                "market": {},
+                "media": {
+                  "shortName": "Paramount+"
+                },
+                "lang": "en",
+                "region": "us",
+                "isNational": false
+              }
+            ],
+            "details": [
+              {
+                "clock": {
+                  "value": 2097.0,
+                  "displayValue": "35'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "362",
+                  "uid": "s:600~t:362",
+                  "location": "Aston Villa",
+                  "name": "Aston Villa",
+                  "nickname": "Aston Villa",
+                  "abbreviation": "AVL",
+                  "displayName": "Aston Villa"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "174550",
+                      "displayName": "Leon Goretzka",
+                      "shortName": "L. Goretzka",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/174550/leon-goretzka",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "386992",
+                      "displayName": "Johan Manzambi",
+                      "shortName": "J. Manzambi",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/386992/johan-manzambi",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              },
+              {
+                "clock": {
+                  "value": 5280.0,
+                  "displayValue": "88'"
+                },
+                "scoringPlay": true,
+                "team": {
+                  "id": "160",
+                  "uid": "s:600~t:160",
+                  "location": "Paris Saint-Germain",
+                  "name": "Paris Saint-Germain",
+                  "abbreviation": "PSG",
+                  "displayName": "Paris Saint-Germain"
+                },
+                "participants": [
+                  {
+                    "athlete": {
+                      "id": "287005",
+                      "displayName": "Willian Pacho",
+                      "shortName": "W. Pacho",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/287005/willian-pacho",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "athlete": {
+                      "id": "288897",
+                      "displayName": "Vitinha",
+                      "shortName": "Vitinha",
+                      "links": [
+                        {
+                          "language": "en-US",
+                          "rel": [
+                            "playercard",
+                            "desktop",
+                            "athlete"
+                          ],
+                          "href": "https://www.espn.com/soccer/player/_/id/288897/vitinha",
+                          "text": "Player Card",
+                          "shortText": "Player Card"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "addedClock": {
+                  "value": 0.0,
+                  "displayValue": ""
+                },
+                "redCard": false,
+                "penaltyKick": false,
+                "ownGoal": false
+              }
+            ],
+            "groups": {
+              "id": "1",
+              "name": "League Phase",
+              "abbreviation": "2026-27"
+            },
+            "isFinal": false,
+            "isThirdPlace": false,
+            "altGameNote": "UEFA Champions League, League Phase",
+            "boxscoreMinutes": false,
+            "shotMapAvailable": true
+          }
+        ]
+      },
+      "keyEvents": [
+        {
+          "id": "56218431",
+          "type": {
+            "id": "80",
+            "text": "Kickoff",
+            "type": "kickoff"
+          },
+          "text": "First Half begins.",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 0.0,
+            "displayValue": ""
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:00:29Z",
+          "shootout": false
+        },
+        {
+          "id": "56226683",
+          "type": {
+            "id": "70",
+            "text": "Goal",
+            "type": "goal"
+          },
+          "text": "Goal! Aston Villa 1, Paris Saint Germain 0. Leon Goretzka (Aston Villa) right footed shot from the centre of the box to the top left corner. Assisted by Johan Manzambi following a fast break.",
+          "shortText": "Leon Goretzka Goal",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2097.0,
+            "displayValue": "35'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "174550",
+                "displayName": "Leon Goretzka"
+              }
+            },
+            {
+              "athlete": {
+                "id": "386992",
+                "displayName": "Johan Manzambi"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:35:26Z",
+          "shootout": false,
+          "goalPositionY": 52.6,
+          "fieldPositionX": 90.7,
+          "fieldPositionY": 60.5,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 52.6
+        },
+        {
+          "id": "56228126",
+          "type": {
+            "id": "81",
+            "text": "Halftime",
+            "type": "halftime"
+          },
+          "text": "First Half ends, Aston Villa 1, Paris Saint Germain 0.",
+          "period": {
+            "number": 1
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'+1'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T20:45:40Z",
+          "shootout": false
+        },
+        {
+          "id": "56229619",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Maghnes Akliouche.",
+          "shortText": "Ferran Torres Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "265869",
+                "displayName": "Ferran Torres"
+              }
+            },
+            {
+              "athlete": {
+                "id": "329690",
+                "displayName": "Maghnes Akliouche"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:00:59Z",
+          "shootout": false
+        },
+        {
+          "id": "56229696",
+          "type": {
+            "id": "82",
+            "text": "Start 2nd Half",
+            "type": "start-2nd-half"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 2700.0,
+            "displayValue": "45'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:01:47Z",
+          "shootout": false
+        },
+        {
+          "id": "56233113",
+          "type": {
+            "id": "94",
+            "text": "Yellow Card",
+            "type": "yellow-card"
+          },
+          "text": "Willian Pacho (Paris Saint Germain) is shown the yellow card for a bad foul.",
+          "shortText": "Willian Pacho Yellow Card",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3574.0,
+            "displayValue": "60'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "287005",
+                "displayName": "Willian Pacho"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:16:21Z",
+          "shootout": false
+        },
+        {
+          "id": "56233115",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Paris Saint Germain. Mika Godts replaces Senny Mayulu.",
+          "shortText": "Mika Godts Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3610.0,
+            "displayValue": "61'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "353363",
+                "displayName": "Mika Godts"
+              }
+            },
+            {
+              "athlete": {
+                "id": "379088",
+                "displayName": "Senny Mayulu"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:16:57Z",
+          "shootout": false
+        },
+        {
+          "id": "56233962",
+          "type": {
+            "id": "94",
+            "text": "Yellow Card",
+            "type": "yellow-card"
+          },
+          "text": "John McGinn (Aston Villa) is shown the yellow card for a bad foul.",
+          "shortText": "John McGinn Yellow Card",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 3844.0,
+            "displayValue": "65'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "162843",
+                "displayName": "John McGinn"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:20:51Z",
+          "shootout": false
+        },
+        {
+          "id": "56234473",
+          "type": {
+            "id": "129",
+            "text": "Start Delay",
+            "type": "start-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4032.0,
+            "displayValue": "68'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:24:00Z",
+          "shootout": false
+        },
+        {
+          "id": "56234723",
+          "type": {
+            "id": "130",
+            "text": "End Delay",
+            "type": "end-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4040.0,
+            "displayValue": "68'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:24:08Z",
+          "shootout": false
+        },
+        {
+          "id": "56235735",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Aston Villa. George Hemmings replaces Johan Manzambi.",
+          "shortText": "George Hemmings Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4362.0,
+            "displayValue": "73'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "366248",
+                "displayName": "George Hemmings"
+              }
+            },
+            {
+              "athlete": {
+                "id": "386992",
+                "displayName": "Johan Manzambi"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:29:29Z",
+          "shootout": false
+        },
+        {
+          "id": "56235736",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Aston Villa. Emiliano Buend\u00eda replaces John McGinn.",
+          "shortText": "Emiliano Buend\u00eda Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4367.0,
+            "displayValue": "73'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "214375",
+                "displayName": "Emiliano Buend\u00eda"
+              }
+            },
+            {
+              "athlete": {
+                "id": "162843",
+                "displayName": "John McGinn"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:29:34Z",
+          "shootout": false
+        },
+        {
+          "id": "56235737",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Paris Saint Germain. Lucas Hern\u00e1ndez replaces Nuno Mendes.",
+          "shortText": "Lucas Hern\u00e1ndez Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4385.0,
+            "displayValue": "74'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "196200",
+                "displayName": "Lucas Hern\u00e1ndez"
+              }
+            },
+            {
+              "athlete": {
+                "id": "290591",
+                "displayName": "Nuno Mendes"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:29:52Z",
+          "shootout": false
+        },
+        {
+          "id": "56235899",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Ousmane Demb\u00e9l\u00e9.",
+          "shortText": "Quentin Ndjantou Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4392.0,
+            "displayValue": "74'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "403419",
+                "displayName": "Quentin Ndjantou"
+              }
+            },
+            {
+              "athlete": {
+                "id": "229744",
+                "displayName": "Ousmane Demb\u00e9l\u00e9"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:29:59Z",
+          "shootout": false
+        },
+        {
+          "id": "56235896",
+          "type": {
+            "id": "129",
+            "text": "Start Delay",
+            "type": "start-delay"
+          },
+          "text": "Delay in match because of an injury Matvey Safonov (Paris Saint Germain).",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4441.0,
+            "displayValue": "75'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:30:48Z",
+          "shootout": false
+        },
+        {
+          "id": "56236129",
+          "type": {
+            "id": "129",
+            "text": "Start Delay",
+            "type": "start-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4441.0,
+            "displayValue": "75'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:30:48Z",
+          "shootout": false
+        },
+        {
+          "id": "56236130",
+          "type": {
+            "id": "130",
+            "text": "End Delay",
+            "type": "end-delay"
+          },
+          "text": "Delay over. They are ready to continue.",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4520.0,
+            "displayValue": "76'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:32:07Z",
+          "shootout": false
+        },
+        {
+          "id": "56236339",
+          "type": {
+            "id": "130",
+            "text": "End Delay",
+            "type": "end-delay"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4520.0,
+            "displayValue": "76'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:32:07Z",
+          "shootout": false
+        },
+        {
+          "id": "56237157",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Aston Villa. Jo\u00e3o Gomes replaces Leon Goretzka.",
+          "shortText": "Jo\u00e3o Gomes Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4728.0,
+            "displayValue": "79'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "301524",
+                "displayName": "Jo\u00e3o Gomes"
+              }
+            },
+            {
+              "athlete": {
+                "id": "174550",
+                "displayName": "Leon Goretzka"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:35:35Z",
+          "shootout": false
+        },
+        {
+          "id": "56237158",
+          "type": {
+            "id": "76",
+            "text": "Substitution",
+            "type": "substitution"
+          },
+          "text": "Substitution, Aston Villa. Alysson replaces Ibrahim Mbaye.",
+          "shortText": "Alysson Substitution",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 4730.0,
+            "displayValue": "79'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "382839",
+                "displayName": "Alysson"
+              }
+            },
+            {
+              "athlete": {
+                "id": "388522",
+                "displayName": "Ibrahim Mbaye"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:35:37Z",
+          "shootout": false
+        },
+        {
+          "id": "56238441",
+          "type": {
+            "id": "137",
+            "text": "Goal - Header",
+            "type": "goal---header"
+          },
+          "text": "Goal! Aston Villa 1, Paris Saint Germain 1. Willian Pacho (Paris Saint Germain) header from the centre of the box to the top left corner. Assisted by Vitinha with a cross following a set piece situation.",
+          "shortText": "Willian Pacho Goal - Header",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5280.0,
+            "displayValue": "88'"
+          },
+          "scoringPlay": true,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "287005",
+                "displayName": "Willian Pacho"
+              }
+            },
+            {
+              "athlete": {
+                "id": "288897",
+                "displayName": "Vitinha"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:44:47Z",
+          "shootout": false,
+          "goalPositionY": 52.6,
+          "fieldPositionX": 92.4,
+          "fieldPositionY": 52.4,
+          "fieldPosition2X": 100.0,
+          "fieldPosition2Y": 52.6
+        },
+        {
+          "id": "56238710",
+          "type": {
+            "id": "94",
+            "text": "Yellow Card",
+            "type": "yellow-card"
+          },
+          "text": "Boubacar Kamara (Aston Villa) is shown the yellow card for a bad foul.",
+          "shortText": "Boubacar Kamara Yellow Card",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5377.0,
+            "displayValue": "90'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "362",
+            "displayName": "Aston Villa"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "250936",
+                "displayName": "Boubacar Kamara"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:46:24Z",
+          "shootout": false
+        },
+        {
+          "id": "56239371",
+          "type": {
+            "id": "94",
+            "text": "Yellow Card",
+            "type": "yellow-card"
+          },
+          "text": "Vitinha (Paris Saint Germain) is shown the yellow card for a bad foul.",
+          "shortText": "Vitinha Yellow Card",
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5400.0,
+            "displayValue": "90'+4'"
+          },
+          "scoringPlay": false,
+          "team": {
+            "id": "160",
+            "displayName": "Paris Saint-Germain"
+          },
+          "participants": [
+            {
+              "athlete": {
+                "id": "288897",
+                "displayName": "Vitinha"
+              }
+            }
+          ],
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:50:26Z",
+          "shootout": false
+        },
+        {
+          "id": "56239319",
+          "type": {
+            "id": "83",
+            "text": "End Regular Time",
+            "type": "end-regular-time"
+          },
+          "period": {
+            "number": 2
+          },
+          "clock": {
+            "value": 5400.0,
+            "displayValue": "90'+5'"
+          },
+          "scoringPlay": false,
+          "source": {
+            "id": "38",
+            "description": "SA.ENVOY"
+          },
+          "wallclock": "2026-12-08T21:51:42Z",
+          "shootout": false
+        }
+      ]
+    }
+  }
+]

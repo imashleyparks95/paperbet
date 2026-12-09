@@ -11,7 +11,7 @@ export function regulationGoalTimeline(competition,scores,keyEvents){
  if(!keyEvents.some(e=>e.type?.type==='end-regular-time'&&Number(e.period?.number)===2))return unverified;
  const regulation=keyEvents.filter(e=>[1,2].includes(Number(e.period?.number)));
  if(regulation.some(e=>/var|cancel|disallow|overturn/i.test((e.type?.type||'')+' '+(e.type?.text||''))))return unverified;
- const scoring=regulation.filter(e=>e.scoringPlay===true),validTypes=new Set(['goal','own-goal','penalty---scored','penalty-scored','penalty-kick---scored']);
+ const scoring=regulation.filter(e=>e.scoringPlay===true),validTypes=new Set(['goal','goal---header','own-goal','penalty---scored','penalty-scored','penalty-kick---scored']);
  if(scoring.some(e=>!e.id||!validTypes.has(e.type?.type)||!scores.some(t=>String(t.id)===String(e.team?.id))||!Number.isFinite(e.clock?.value)||e.clock.value<0))return unverified;
  if(new Set(scoring.map(e=>String(e.id))).size!==scoring.length)return unverified;
  scoring.sort((a,b)=>Number(a.period.number)-Number(b.period.number)||a.clock.value-b.clock.value);
