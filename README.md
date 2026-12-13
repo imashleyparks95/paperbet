@@ -1,3 +1,13 @@
+# PaperBet v1.6.1 — iPhone icon correction
+
+Re-export original B logo lettering and mint triangle over a full-bleed purple gradient, with additional space inside the platform icon mask. The original sheet remains archived. The previous navy margins and baked-in rounded frame are removed. Gradient corners are reconstructed from the original palette to fill the square. Source lettering is preserved. Regenerate checked-in icons using `bash scripts/build-icons.sh` (ImageMagick required only for this asset step).
+
+Versioned icon URLs and a new PWA cache revision are included. All 106 tests and both builds pass. Rounded-mask preview checked. Physical iPhone verification remains outstanding. iOS may require removing and re-adding the Home Screen shortcut to refresh its icon.
+
+Deploy to the same owner-private project, URL, D1 binding, plugin and scheduler with existing runtime secrets. No ledger or settlement changes. The complete release source SHA is available from `git log -1 --format=%H`.
+
+---
+
 # PaperBet v1.6.0 — Indigo design
 
 The approved design is now the release on `main`. Midnight blue panels, lavender controls, mint winnings, custom SVG navigation and sport icons, a stadium bankroll card, compact fixtures and a redesigned light theme. The logo is original B Sport italic, extracted directly from the approved comparison. Its wordmark, original P, mint triangle and top-left gradient are preserved as source pixels. Source sheet and extracted artwork are in docs/brand/. App icons add a small navy margin to make a square without stretching the artwork. Header/favicon, Apple touch icon, install icons and push icon share the artwork. The SVG wraps the PNG to preserve the selected lettering exactly. Existing singles and cross-competition parlays retain the docked slip and visible balance.
