@@ -1,3 +1,13 @@
+# PaperBet v1.5.0 — Optional per-wager push notifications
+
+Settings → Bet notifications enables device push. Separate encrypted alerts show each wager's stake, accepted American odds, loss/win/void, profit and full return for wins; green win indicator, with green winnings inside My Bets (OS text colours cannot be styled). Starting-soon alerts target fifteen minutes before the first event of each ticket; already started/settled reminders are suppressed. Background cadence remains hourly, so precise closed-app fifteen-minute reminders remain incomplete without a minute-level scheduler. This limit is visible in Settings and docs/PUSH_NOTIFICATIONS.md.
+
+103 tests and both production builds pass. Additive migration 0003_push.sql creates device subscriptions and an atomic notification outbox; existing bankrolls/history/settlement rules preserved. Push messages require explicit browser permission. Safari/iPhone push requires the Home Screen app, iOS 16.4+, and physical-device verification is outstanding. VAPID runtime secrets configured separately, never in source. Keep them stable.
+
+Branch main; exact release SHA is this release commit (git log -1 --format=%H). Deploy the Worker archive including migrations 0000–0003 and journal to existing private project appgprj_6ae649c281f88191908046279dd1e693 with its existing D1/URL/plugin/scheduler. Source and full operational detail: docs/PUSH_NOTIFICATIONS.md.
+
+---
+
 # PaperBet v1.4.4 — Live two-goal settlement and active recovery
 
 Verifies a live regulation goal timeline against current summary scores, stable team/event IDs, scoring event IDs and ordering, excluding extra time, shootouts, incomplete totals and ambiguous VAR. An accepted soccerTwoUp team selection can now settle Won during regulation when it reaches a verified two-goal lead. Singles pay once and parlay legs can win before the ticket finishes. Live evidence is labelled as the score at payout, not a final result. No live losses or speculative results are introduced.

@@ -1,3 +1,4 @@
+import {pushSchema} from './push.js';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
 import {decide,returns,statistics,parlayOdds,decideParlay,acceptedMarket} from './domain.js';
@@ -11,7 +12,7 @@ export class Store {
  CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,event_id TEXT,actor TEXT NOT NULL,reason TEXT NOT NULL,before TEXT,after TEXT NOT NULL,at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS bet_legs(bet_id TEXT NOT NULL REFERENCES bets(id),leg_index INTEGER NOT NULL,event_id TEXT NOT NULL,league TEXT NOT NULL,sport TEXT NOT NULL,home TEXT NOT NULL,away TEXT NOT NULL,start INTEGER NOT NULL,selection TEXT NOT NULL,odds REAL NOT NULL,period TEXT NOT NULL,bookmaker TEXT NOT NULL,market TEXT NOT NULL,price_at INTEGER NOT NULL,status TEXT NOT NULL DEFAULT 'open',result TEXT,PRIMARY KEY(bet_id,leg_index),UNIQUE(bet_id,event_id));
  CREATE TABLE IF NOT EXISTS health(key TEXT PRIMARY KEY,value TEXT NOT NULL);
- `);}
+ `);this.db.exec(pushSchema);}
  tx(fn){this.db.exec('BEGIN IMMEDIATE');try{const out=fn();this.db.exec('COMMIT');return out;}catch(e){this.db.exec('ROLLBACK');throw e;}}
  active(user){let s=this.db.prepare('SELECT * FROM sessions WHERE user_id=? AND active=1').get(user);if(!s){this.reset(user,100000);s=this.db.prepare('SELECT * FROM sessions WHERE user_id=? AND active=1').get(user);}return s;}
  reset(user,starting){if(![10000,50000,100000,500000].includes(starting))throw Error('Unsupported starting bankroll');return this.tx(()=>{this.db.prepare('UPDATE sessions SET active=0 WHERE user_id=?').run(user);const id=randomUUID(),at=Date.now();this.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?,1)').run(id,user,starting,starting,at);this.db.prepare('INSERT INTO transactions VALUES(?,?,?,?,?,?,?,?)').run(randomUUID(),user,id,null,'start',starting,starting,at);return id;});}

@@ -1,3 +1,4 @@
+import {PushDelivery,pushConfig,pushConfigured} from '../push.js';
 import {suggestedLeg} from '../suggestions.js';
 import {soccerBatch,soccerCompetitions,dailySportBatch} from '../soccer.js';
 import {ESPNProvider} from '../espn.js';
@@ -6,7 +7,7 @@ import {D1Store} from './d1-store.js';
 const ASSETS = {}; // Build embeds the existing public/ files here.
 const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://a.espncdn.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"};
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store',...extra}});
-export async function settleHosted(store,p=new ESPNProvider(),{user,force=false}={}){
+export async function settleHosted(store,p=new ESPNProvider(),{user,force=false,push}={}){
  const now=Date.now();const lease=await store.q("INSERT INTO jobs VALUES('settlement',?) ON CONFLICT(key) DO UPDATE SET lease_until=excluded.lease_until WHERE lease_until<? RETURNING key",now+120000,now).first();
  if(!lease)return {busy:true};
  let checked=0,errors=[];
@@ -14,6 +15,7 @@ export async function settleHosted(store,p=new ESPNProvider(),{user,force=false}
   const pending=user?await store.userDueEvents(user,now,force):await store.dueEvents(now);
   for(let i=0;i<pending.length;i+=4)await Promise.all(pending.slice(i,i+4).map(async b=>{try{for(const r of await p.scores(b.league,[b.event_id]))await store.settle(r,p.source);checked++;}catch(e){errors.push(b.league+': '+e.message);}finally{await store.markChecked(b.event_id,b.league);}}));
   await store.recoverParlays();
+  if(push)try{await push.deliver(user);}catch{}
   const remaining={n:(user?await store.userDueEvents(user):await store.dueEvents()).length};
   const health={checkedAt:Date.now(),checked,remaining:remaining.n,error:errors.length?errors.join('; '):null,cadence:'Cloud task hourly; retries on next run; no browser required'};
   if(!user)await store.q('INSERT INTO health VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value','settlement',JSON.stringify(health)).run();return health;
@@ -41,7 +43,7 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
    else if(rpc.method==='tools/list')result={tools:[{name:'settle_paperbet',description:'Fetch genuine ESPN results and settle eligible virtual-money bets once. Never accepts odds or result overrides. Call without a browser.',inputSchema:{type:'object',properties:{},additionalProperties:false}},{name:'paperbet_health',description:'Read the last persisted PaperBet background settlement check.',inputSchema:{type:'object',properties:{},additionalProperties:false}}]};
    else if(rpc.method==='tools/call'){
     const store=new D1Store(env.DB);let data;
-    if(rpc.params?.name==='settle_paperbet')data=await settleHosted(store,p);
+    if(rpc.params?.name==='settle_paperbet')data=await settleHosted(store,p,{push:new PushDelivery(store,pushConfig(env))});
     else if(rpc.params?.name==='paperbet_health')data=JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null');
     else return json({jsonrpc:'2.0',id:rpc.id,error:{code:-32601,message:'Unknown tool'}});
     result={content:[{type:'text',text:JSON.stringify(data)}]};
@@ -60,11 +62,13 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   }
   // The independent Site is owner-private. Sites service authorization protects this
   // updater; no simulated outcome input exists. Never expose it on a public Site.
-  if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p));
+  if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p,{push:new PushDelivery(store,pushConfig(env))}));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.4.4',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.5.0',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
-  if(url.pathname==='/api/state'&&request.method==='GET'){const resultCheck=await settleHosted(store,p,{user,force:url.searchParams.get('results')==='refresh'});return send({resultCheck,...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});}
+  if(url.pathname==='/api/state'&&request.method==='GET'){const resultCheck=await settleHosted(store,p,{user,force:url.searchParams.get('results')==='refresh',push:new PushDelivery(store,pushConfig(env))});return send({pushPublicKey:pushConfigured(pushConfig(env))?env.PUSH_PUBLIC_KEY:null,resultCheck,...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});}
+  if(url.pathname==='/api/push/subscribe'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).subscribe(user,body.subscription));
+  if(url.pathname==='/api/push/unsubscribe'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).unsubscribe(user,body.endpoint));
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});
   if(url.pathname==='/api/soccer'&&request.method==='GET')return send(await soccerBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',batch:url.searchParams.get('batch'),fresh:url.searchParams.get('refresh')==='1'}));
   if(url.pathname==='/api/daily'&&request.method==='GET')return send(await dailySportBatch(p,{date:url.searchParams.get('date'),timeZone:url.searchParams.get('timezone')||'UTC',sport:url.searchParams.get('sport'),fresh:url.searchParams.get('refresh')==='1'}));
