@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4936ac"/><stop offset=".65" stop-color="#ab8af9"/><stop offset="1" stop-color="#ffb1c9"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#403395"/><stop offset=".4" stop-color="#403395" stop-opacity=".95"/><stop offset=".83" stop-color="#403395" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".64"/><stop offset="1" stop-color="#e1d4ff" stop-opacity="0"/></linearGradient>
+    <pattern id="seats" width="12" height="6" patternUnits="userSpaceOnUse"><path stroke="#968ce5" stroke-width="1.4" d="M2 1h3m2 0h1m2 0h2M1 4h2m2 0h1m2 0h2"/><path stroke="white" d="M7 4h1M1 1h1"/></pattern>
+    <g id="tower">
+      <path d="M0 0v54" stroke="#292269" stroke-width="3"/>
+      <rect x="-13" y="-5" width="26" height="11" rx="1" fill="#37297d"/>
+      <path d="M-11-2h23M-11 2h23" stroke="#fff" stroke-dasharray="3 1" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h320v132H0z"/>
+  <g fill="#ffe4ed"><circle cx="239" cy="43" r="20"/><path d="M147 32h104l-30 2zM226 53h94v3z" fill="#b99af4"/><path d="M180 12h1v1h-1zm95 8h1v1h-1zm-60-6h2v1h-2zm82 0h1v1h-1zM249 7h1v1h-1z"/></g>
+  <path fill="#6651bc" d="M114 104V58h68V47h8v13h11V39h9v-8h1v8h2v17h6V45h4v14h16v-8h14V41h11v13h6V36h9V26h2v10h4v21h7V45h28v60z"/>
+  <use href="#tower" transform="translate(177 35) rotate(8) scale(.75)"/>
+  <use href="#tower" transform="translate(292 23) rotate(-9)"/>
+  <path d="M106 46Q202 90 320 38v82H106" fill="#292265"/>
+  <path d="M105 50Q202 94 320 42v49Q202 117 105 96z" fill="url(#seats)"/>
+  <path d="M108 46Q202 90 320 38M105 68Q202 105 320 63" stroke="#b6aeff" stroke-width="3"/>
+  <path d="M105 72Q202 109 320 67" stroke="#5144ae" stroke-width="4"/>
+  <path d="m302 19-20 5-103 87 119-2zM170 34l14 3 89 77H162z" fill="url(#beam)"/>
+  <path d="M104 98Q214 120 320 89v43H104z" fill="#346d9d"/>
+  <path d="M150 132l55-24h14l-29 24m52 0-3-26 20-1 26 27m35 0-48-29 15-3 33 15" fill="#439bb1"/>
+  <path d="M112 103Q214 125 320 94m-86 17 6 22m47-31 24 19h9m-20-22 17 11h3" stroke="#b1efea"/>
+  <ellipse cx="238" cy="125" rx="24" ry="6" stroke="#b1efea"/>
+  <path d="M133 132q109 3 187-15v15z" fill="#362984"/>
+  <path d="M243 132q44-4 77-15" stroke="#c3b8ff" stroke-width="2"/>
+  <path fill="url(#fade)" d="M0 0h320v132H0z"/>
+</svg>

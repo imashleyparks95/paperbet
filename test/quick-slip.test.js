@@ -28,3 +28,13 @@ test('network error preserves request ID for safe retry; draw has no early payou
 test('settled history shows score and early-payout reason, including individual parlay legs',()=>{const c=context();c.bet={status:'won',period:'regulation_90',result:JSON.stringify({scores:[{name:'Test Home',score:'2'},{name:'Test Away',score:'3'}],settlementReason:'two_goal_lead'})};const html=vm.runInContext('settledScoreMarkup(bet)',c);assert.match(html,/Regulation-time result/);assert.match(html,/Test Home <b>2<\/b>/);assert.match(html,/2-goal lead payout/);});
 test('compact and expanded slips explicitly identify the selected away team and the full matchup',()=>{const c=context();pick(c,event(),'Test Away');assert.match(c.el('quick-slip').innerHTML,/Test Away · Away/);assert.match(c.el('quick-slip').innerHTML,/Home: Test Home · Away: Test Away/);vm.runInContext('expandQuickSlip()',c);assert.match(c.el('slip').innerHTML,/venue-badge">Away/);assert.match(c.el('slip').innerHTML,/Home: Test Home · Away: Test Away/);});
 test('saved neutral venue and historical Home/Away columns remain distinguishable without rewriting records',()=>{const c=context();c.saved={home:'Historical Home',away:'Historical Away',market:JSON.stringify({neutralSite:true})};const label=vm.runInContext('matchupLabel(saved)',c);assert.equal(label,'Home: Historical Home · Away: Historical Away · Neutral venue');});
+test('design preview shows the combined quote at the top of the slip and keeps risk when collapsed',()=>{
+ const c=context();
+ pick(c);pick(c,event('2'),'Test Away');
+ vm.runInContext('setDraftStake("20");expandQuickSlip()',c);
+ assert.match(c.el('slip').innerHTML,/aria-label="Ticket odds \+400">\+400/);
+ c.el('collapse-draft').onclick();
+ assert.equal(c.el('quick-stake').value,'20');
+ assert.equal(c.el('expand-draft').attributes['aria-expanded'],'false');
+ assert.equal(c.el('quick-slip').hidden,false);
+});

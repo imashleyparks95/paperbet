@@ -1,3 +1,17 @@
+# Indigo design preview
+
+This branch (`design/indigo`) is for design review only. The original appearance is saved at tag `v1.5.0` (commit `fa6979c1fe3f53e1299fbf3b4f2717c60e20e715`). The production instructions below apply to the stable release on `main`. Keep the preview separate from the private site and its ledger.
+
+For an isolated local preview on Node 24, use a new browser profile and run:
+
+```sh
+SESSION_SECRET="$(openssl rand -hex 32)" DATABASE_PATH=:memory: PORT=3405 npm start
+```
+
+Open http://localhost:3405. This preview uses a temporary ledger that disappears on restart. Check the light and dark palettes, sport filters, calendar, and the single and multi-leg slips. Never copy production credentials into the preview.
+
+---
+
 # PaperBet v1.5.0 — Optional per-wager push notifications
 
 Settings → Bet notifications enables device push. Separate encrypted alerts show each wager's stake, accepted American odds, loss/win/void, profit and full return for wins; green win indicator, with green winnings inside My Bets (OS text colours cannot be styled). Starting-soon alerts target fifteen minutes before the first event of each ticket; already started/settled reminders are suppressed. Background cadence remains hourly, so precise closed-app fifteen-minute reminders remain incomplete without a minute-level scheduler. This limit is visible in Settings and docs/PUSH_NOTIFICATIONS.md.
