@@ -505,3 +505,26 @@ body.has-quick-slip #toast{bottom:calc(var(--app-nav-height) + env(safe-area-ins
  .slip-body{overflow-y:auto;overscroll-behavior:contain;min-height:90px}
  .slip-drawer-footer{position:static;flex:none;box-shadow:none}
 }
+/* My Bets match details use their own dialog, leaving the wager slip intact. */
+.match-open{display:block;text-align:left;width:100%;background:transparent;border:0;padding:6px 0;font-size:16px;line-height:1.6;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+.match-open:hover{color:var(--accent)}
+.match-open small{display:flex!important;align-items:center;gap:5px;color:var(--accent);font-size:12px!important;margin-top:5px!important}
+.match-open .symbol{width:16px;height:16px}
+#match-dialog{width:min(100%,600px);padding:0 20px 22px;bottom:0;max-height:calc(100dvh - var(--app-safe-top) - 15px);overscroll-behavior:contain;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.match-sheet-head{display:flex;align-items:center;gap:5px;position:sticky;top:0;background:var(--panel);padding:16px 0 12px;z-index:1;border-bottom:1px solid var(--line)}
+.match-sheet-head h2{flex:1;margin:0;font-size:21px}
+.match-sheet-head button{display:grid;place-items:center;min-width:44px;padding:0;background:transparent;border:0}
+.match-scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center;padding:22px 0 8px}
+.match-scoreboard>div{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;align-items:center}
+.match-scoreboard strong{font-size:17px}.match-scoreboard b{font-size:32px;font-variant-numeric:tabular-nums}.match-scoreboard small{font-size:12px}
+.match-label{text-align:center;font-weight:650;margin:8px 0}.live-detail{color:var(--live)}
+.match-timeline{list-style:none;padding:10px 0;margin:0}
+.match-timeline li{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr);gap:18px;padding:0 0 24px;min-width:0}
+.match-timeline li:before{content:'';position:absolute;left:75px;top:10px;bottom:-5px;width:1px;background:var(--line)}
+.match-timeline li:last-child:before{bottom:22px}
+.match-timeline li:after{content:'';position:absolute;left:71px;top:6px;width:9px;height:9px;border:2px solid var(--panel);background:var(--accent);border-radius:50%}
+.match-timeline .timeline-away:after{background:var(--profit)}
+.match-timeline time{font-size:16px;font-weight:700;color:var(--accent);text-align:right}
+.match-timeline li>div{display:grid;gap:4px;overflow-wrap:anywhere}
+.match-timeline strong{font-size:16px}.match-timeline span,.match-timeline small{font-size:13px;color:var(--muted)}
+.match-timeline b{font-size:14px;margin-top:3px}

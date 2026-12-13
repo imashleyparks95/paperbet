@@ -16,6 +16,13 @@ export class Store {
  tx(fn){this.db.exec('BEGIN IMMEDIATE');try{const out=fn();this.db.exec('COMMIT');return out;}catch(e){this.db.exec('ROLLBACK');throw e;}}
  active(user){let s=this.db.prepare('SELECT * FROM sessions WHERE user_id=? AND active=1').get(user);if(!s){this.reset(user,100000);s=this.db.prepare('SELECT * FROM sessions WHERE user_id=? AND active=1').get(user);}return s;}
  reset(user,starting){if(![10000,50000,100000,500000].includes(starting))throw Error('Unsupported starting bankroll');return this.tx(()=>{this.db.prepare('UPDATE sessions SET active=0 WHERE user_id=?').run(user);const id=randomUUID(),at=Date.now();this.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?,1)').run(id,user,starting,starting,at);this.db.prepare('INSERT INTO transactions VALUES(?,?,?,?,?,?,?,?)').run(randomUUID(),user,id,null,'start',starting,starting,at);return id;});}
+ matchBet(user,id,leg){
+ const parent=this.db.prepare('SELECT * FROM bets WHERE id=? AND user_id=?').get(id,user);
+ if(!parent)return null;
+ if(leg===null)return parent.league==='parlay'?null:parent;
+ if(!/^\d+$/.test(leg))return null;
+ return this.db.prepare('SELECT * FROM bet_legs WHERE bet_id=? AND leg_index=?').get(id,Number(leg))||null;
+ }
  duplicate(user,key){return this.db.prepare('SELECT * FROM bets WHERE user_id=? AND request_id=?').get(user,key);}
  place(user,key,event,outcome,stake,note,sessionId){this.active(user);if(!Number.isSafeInteger(stake)||stake<=0)throw Error("Invalid stake");return this.tx(()=>{const old=this.duplicate(user,key);if(old)return old;const session=this.active(user);if(session.id!==sessionId)throw Error('Practice session changed. Refresh before betting');if(stake>session.balance)throw Error('Insufficient virtual balance');if(event.start<=Date.now())throw Error('Pregame betting is closed');const id=randomUUID(),at=Date.now();returns(stake,outcome.price);
  this.db.prepare(`INSERT INTO bets(id,user_id,session_id,request_id,event_id,league,sport,home,away,start,selection,odds,stake,period,bookmaker,market,price_at,placed_at,status,note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(id,user,session.id,key,event.id,event.league,event.sport,event.home,event.away,event.start,outcome.name,outcome.price,stake,event.period,event.bookmaker,JSON.stringify(acceptedMarket(event)),event.updated,at,'open',note.slice(0,2000));

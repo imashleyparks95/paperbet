@@ -1,3 +1,17 @@
+# PaperBet v1.7.0 — My Bets match timelines
+
+Tap a game in My Bets, including each individual parlay leg, to open its match timeline. The view shows home/away teams, current or final score, scoring team, match clock, player when supplied, period and score progression when verified. Soccer stoppage time is preserved, extra-time goals are labelled and shootouts are excluded. NHL goals and other sports scoring plays use the available summary feed. Missing or inconsistent details show partial/unavailable states.
+
+Live and unfinished match views refresh every 30 seconds while open. Final timelines stop polling. Manual refresh is available. Requests are cached/deduplicated server-side. The independent dialog leaves the current virtual stake and parlay draft intact. Responses from earlier match openings cannot overwrite the current match.
+
+GET /api/match?betId=<owned wager>&leg=<optional leg index> checks ownership before requesting the stable ESPN event ID. Both Node and Worker support singles, parlays and archived sessions. Requests never change balances, accepted odds or settlement decisions. During feed outages, a saved verified regulation timeline may be shown with its saved time and limitations. No database migration or scheduling changes.
+
+118 automated tests pass, including ownership, archived lookups, stopped/duplicate requests, saved fallback, stoppage/extra-time ordering, missing/VAR data and HTTP routes. Node/Worker builds and syntax checks pass. Genuine ESPN summaries for Bayern–Slavia (2026-12-08, eight goals) and Boston–New Jersey (2026-12-12, eight goals) were checked against displayed teams/times/progression. These were read-only checks. Physical iPhone/Safari visual verification remains outstanding.
+
+Deploy to existing private project appgprj_6ae649c281f88191908046279dd1e693. Preserve D1 DB, runtime secrets, plugin and hourly settlement. Build Worker last, package the same migrations 0000–0003 with dist/server/index.js and the hosting manifest. The exact release SHA is the tip commit (`git log -1 --format=%H`).
+
+---
+
 # PaperBet v1.6.1 — iPhone icon correction
 
 Re-export original B logo lettering and mint triangle over a full-bleed purple gradient, with additional space inside the platform icon mask. The original sheet remains archived. The previous navy margins and baked-in rounded frame are removed. Gradient corners are reconstructed from the original palette to fill the square. Source lettering is preserved. Regenerate checked-in icons using `bash scripts/build-icons.sh` (ImageMagick required only for this asset step).

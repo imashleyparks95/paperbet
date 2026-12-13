@@ -1,3 +1,4 @@
+import {matchFromSummary} from './match.js';
 import {leagues} from './domain.js';
 import {soccerCompetitions} from './soccer.js';
 const paths={americanfootball_nfl:'football/nfl',americanfootball_ncaaf:'football/college-football',basketball_nba:'basketball/nba',basketball_ncaab:'basketball/mens-college-basketball',baseball_mlb:'baseball/mlb',icehockey_nhl:'hockey/nhl',soccer_epl:'soccer/eng.1',soccer_uefa_champs_league:'soccer/uefa.champions',soccer_spain_la_liga:'soccer/esp.1',soccer_germany_bundesliga:'soccer/ger.1',soccer_italy_serie_a:'soccer/ita.1',soccer_france_ligue_one:'soccer/fra.1',soccer_usa_mls:'soccer/usa.1'};
@@ -65,6 +66,11 @@ export class ESPNProvider {
   }catch{}}));
   for(const b of snapshot.bets)if(b.legs?.length&&['open','live','unresolved'].includes(b.status)&&b.legs.some(l=>l.matchStatus==='live'))b.matchStatus='live';
   return snapshot;
+ }
+ async matchDetails(bet){
+  const parsed=this.parseId(bet.event_id);if(!paths[bet.league])throw Error('Unsupported competition');
+  const data=await this.request(paths[bet.league]+'/summary?event='+parsed.id,30000);
+  return matchFromSummary(data,bet);
  }
  async sports(){return leagues.filter(l=>paths[l.key]);}
  normalize(raw,l,{fixtures=false,retrievedAt=Date.now(),bookmakerKey}={}){

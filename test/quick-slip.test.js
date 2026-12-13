@@ -6,7 +6,7 @@ function context(){
   set id(v){this._id=v;byId.set(v,this);}get id(){return this._id;}
   setAttribute(k,v){this.attributes[k]=String(v);if(k==='id')this.id=v;if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=String(v);}
   addEventListener(k,fn){this['on'+k]=fn;}append(el){this.children.push(el);}
-  set innerHTML(value){this._html=value;for(const child of this.parsed||[]){nodes.delete(child);if(child.id)byId.delete(child.id);}this.parsed=[];for(const match of value.matchAll(/<(button|input|textarea|aside|span|b|p)\b([^>]*)>/g)){const el=new Element();el.owner=this;for(const a of match[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g))el.setAttribute(a[1],a[2]||'');this.parsed.push(el);}}
+  set innerHTML(value){this._html=value;for(const child of this.parsed||[]){nodes.delete(child);if(child.id)byId.delete(child.id);}this.parsed=[];for(const match of value.matchAll(/<(button|input|textarea|aside|span|b|p|div|h2)\b([^>]*)>/g)){const el=new Element();el.owner=this;for(const a of match[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g))el.setAttribute(a[1],a[2]||'');this.parsed.push(el);}}
   get innerHTML(){return this._html||'';}
   querySelector(s){return this.querySelectorAll(s)[0]||null;}querySelectorAll(s){return [...nodes].filter(el=>el.owner===this&&matches(el,s));}
   showModal(){this.open=true;}close(){this.open=false;this.onclose?.();}
@@ -37,4 +37,18 @@ test('design preview shows the combined quote at the top of the slip and keeps r
  assert.equal(c.el('quick-stake').value,'20');
  assert.equal(c.el('expand-draft').attributes['aria-expanded'],'false');
  assert.equal(c.el('quick-slip').hidden,false);
+});
+test('My Bets timeline markup keeps roles and match time, escapes source text and labels partial data',()=>{
+ const c=context();c.data={teams:[{name:'Home <team>',score:2},{name:'Away',score:1}],status:'live',statusText:"67'",scope:'Regulation',events:[{id:'g',side:'away',clock:"45'+2'",teamName:'Away',label:'Goal',phase:'Regulation',player:'A <player>',scores:[0,1]}],complete:false,warning:'Partial timeline',source:'ESPN',checkedAt:Date.now()};
+ const html=vm.runInContext('matchContent(data)',c);assert.match(html,/45&#39;\+2&#39;/);assert.match(html,/Home &lt;team&gt;/);assert.match(html,/A &lt;player&gt;/);assert.match(html,/timeline-away/);assert.match(html,/Partial timeline/);assert.match(html,/0 – 1/);assert.match(html,/LIVE/);
+ c.game={...event(),id:'bet-id',start:Date.now()-1000};assert.match(vm.runInContext('matchButton(game,"parent",0)',c),/data-match-bet="parent" data-match-leg="0"/);
+});
+test('switching match views discards delayed older responses and closing preserves the wager draft',async()=>{
+ const c=context(),waiting=[];pick(c);vm.runInContext('setDraftStake("25")',c);
+ c.mock=()=>new Promise(resolve=>waiting.push(resolve));vm.runInContext('api=mock',c);
+ const first=vm.runInContext('openMatch("old")',c),second=vm.runInContext('openMatch("new",0)',c);
+ const data=name=>({teams:[{name,score:0},{name:'Away',score:0}],events:[],complete:true,status:'live',statusText:'Live',source:'Test',scope:'Regulation'});
+ waiting[1](data('New game'));await second;waiting[0](data('Old game'));await first;
+ assert.match(c.el('match-content').innerHTML,/New game/);assert.doesNotMatch(c.el('match-content').innerHTML,/Old game/);
+ c.el('close-match').onclick();assert.equal(vm.runInContext('viewingMatch',c),null);assert.equal(vm.runInContext('draftStake',c),'25');assert.equal(c.el('quick-slip').hidden,false);
 });

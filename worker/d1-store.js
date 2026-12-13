@@ -5,6 +5,13 @@ export class D1Store {
  async all(sql,...args){return (await this.q(sql,...args).all()).results;}
  async active(user){let s=await this.q('SELECT * FROM sessions WHERE user_id=? AND active=1',user).first();if(!s){await this.q('INSERT OR IGNORE INTO sessions VALUES(?,?,?,?,?,1)',crypto.randomUUID(),user,100000,100000,Date.now()).run();s=await this.q('SELECT * FROM sessions WHERE user_id=? AND active=1',user).first();}return s;}
  async reset(user,starting){if(![10000,50000,100000,500000].includes(starting))throw Error('Unsupported starting bankroll');const id=crypto.randomUUID();await this.db.batch([this.q('UPDATE sessions SET active=0 WHERE user_id=?',user),this.q('INSERT INTO sessions VALUES(?,?,?,?,?,1)',id,user,starting,starting,Date.now())]);return id;}
+ async matchBet(user,id,leg){
+ const parent=await this.q('SELECT * FROM bets WHERE id=? AND user_id=?',id,user).first();
+ if(!parent)return null;
+ if(leg===null)return parent.league==='parlay'?null:parent;
+ if(!/^\d+$/.test(leg))return null;
+ return this.q('SELECT * FROM bet_legs WHERE bet_id=? AND leg_index=?',id,Number(leg)).first();
+ }
  duplicate(user,key){return this.q('SELECT * FROM bets WHERE user_id=? AND request_id=?',user,key).first();}
  async placeParlay(user,key,legs,stake,note,sessionId){
   const old=await this.duplicate(user,key);if(old)return old;

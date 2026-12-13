@@ -1,3 +1,4 @@
+import {wagerMatchDetails} from '../match.js';
 import {PushDelivery,pushConfig,pushConfigured} from '../push.js';
 import {suggestedLeg} from '../suggestions.js';
 import {soccerBatch,soccerCompetitions,dailySportBatch} from '../soccer.js';
@@ -64,10 +65,15 @@ export async function handle(request,env,ctx={},p=new ESPNProvider()){
   // updater; no simulated outcome input exists. Never expose it on a public Site.
   if(url.pathname==='/api/admin/settle'&&request.method==='POST')return json(await settleHosted(store,p,{push:new PushDelivery(store,pushConfig(env))}));
   if(url.pathname.startsWith('/api/admin/'))return json({error:'Hosted reconciliation is unavailable; unresolved exceptions require reviewed implementation'},404);
-  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.6.1',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
+  if(url.pathname==='/api/health'&&request.method==='GET')return json({version:'1.7.0',storage:'D1',source:p.source,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});
   const who=await identity(request,env.SESSION_SECRET),send=(data,status=200)=>json(data,status,who.cookie?{'Set-Cookie':who.cookie}:{}),user=who.user;
   if(url.pathname==='/api/state'&&request.method==='GET'){const resultCheck=await settleHosted(store,p,{user,force:url.searchParams.get('results')==='refresh',push:new PushDelivery(store,pushConfig(env))});return send({pushPublicKey:pushConfigured(pushConfig(env))?env.PUSH_PUBLIC_KEY:null,resultCheck,...(p.liveSnapshot?await p.liveSnapshot(await store.snapshot(user,Object.fromEntries(url.searchParams))):await store.snapshot(user,Object.fromEntries(url.searchParams))),identityMode:request.headers.has('oai-authenticated-user-id')?'ChatGPT sign-in':'browser session',parlaysSupported:true,connected:true,source:p.source,quota:null,settlement:JSON.parse((await store.q("SELECT value FROM health WHERE key='settlement'").first())?.value||'null')});}
-  if(url.pathname==='/api/push/status'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).status(user,body.endpoint));
+  if(url.pathname==='/api/match'&&request.method==='GET'){
+  const bet=await store.matchBet(user,url.searchParams.get('betId'),url.searchParams.get('leg'));
+  if(!bet)return send({error:'Wager game not found'},404);
+  return send(await wagerMatchDetails(p,bet));
+ }
+ if(url.pathname==='/api/push/status'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).status(user,body.endpoint));
   if(url.pathname==='/api/push/subscribe'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).subscribe(user,body.subscription));
   if(url.pathname==='/api/push/unsubscribe'&&request.method==='POST')return send(await new PushDelivery(store,pushConfig(env)).unsubscribe(user,body.endpoint));
   if(url.pathname==='/api/leagues'&&request.method==='GET')return send({leagues,soccerCompetitions,configured:true});

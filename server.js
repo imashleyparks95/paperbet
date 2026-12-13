@@ -1,3 +1,4 @@
+import {wagerMatchDetails} from './match.js';
 import {PushDelivery,pushConfig,pushConfigured} from './push.js';
 import {suggestedLeg} from './suggestions.js';
 import {soccerBatch,soccerCompetitions,dailySportBatch} from './soccer.js';
@@ -23,6 +24,11 @@ export function createApp({store=new Store(process.env.DATABASE_PATH||resolve(ro
  if(url.pathname.startsWith('/api/admin/')){if(!adminToken||!safe(req.headers.authorization,'Bearer '+adminToken))return send(res,403,{error:'Admin access required'});if(url.pathname==='/api/admin/reconcile'&&req.method==='POST'){if(!body.reason||!body.source||!body.result?.id||!leagues.some(l=>l.key===body.result.sport_key))throw Error('Provide result, source and reconciliation reason');if(!/^[\w-]{16,100}$/.test(body.requestId||''))throw Error('Reconciliation requestId required');return send(res,200,store.reconcile(body.result,body.source,body.reason,body.requestId));}if(url.pathname==='/api/admin/settle'&&req.method==='POST'){await settle();return send(res,200,{ok:true});}return send(res,404,{error:'Unknown admin route'});}
  const cookie=(req.headers.cookie||'').split('; ').find(c=>c.startsWith('paperbet='))?.slice(9);let [user,sig]=cookie?.split('.')||[];if(!user||!safe(sig,sign(user))){user=randomBytes(32).toString('hex');res.setHeader('Set-Cookie',`paperbet=${user}.${sign(user)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000${process.env.NODE_ENV==='production'?'; Secure':''}`);}
  if(url.pathname==='/api/state'&&req.method==='GET'){await settle({foreground:url.searchParams.get('results')!=='refresh'});return send(res,200,{pushPublicKey:pushConfigured(pushConfig(process.env))?process.env.PUSH_PUBLIC_KEY:null,...(provider.liveSnapshot?await provider.liveSnapshot(store.snapshot(user,Object.fromEntries(url.searchParams))):store.snapshot(user,Object.fromEntries(url.searchParams))),parlaysSupported:true,connected:!!provider.key,source:provider.source||'The Odds API',quota:provider.quota,settlement:JSON.parse(store.db.prepare("SELECT value FROM health WHERE key='settlement'").get()?.value||'null')});}
+ if(url.pathname==='/api/match'&&req.method==='GET'){
+  const bet=store.matchBet(user,url.searchParams.get('betId'),url.searchParams.get('leg'));
+  if(!bet)return send(res,404,{error:'Wager game not found'});
+  return send(res,200,await wagerMatchDetails(provider,bet));
+ }
  if(url.pathname==='/api/push/status'&&req.method==='POST')return send(res,200,await new PushDelivery(store,pushConfig(process.env)).status(user,body.endpoint));
  if(url.pathname==='/api/push/subscribe'&&req.method==='POST')return send(res,200,await new PushDelivery(store,pushConfig(process.env)).subscribe(user,body.subscription));
  if(url.pathname==='/api/push/unsubscribe'&&req.method==='POST')return send(res,200,await new PushDelivery(store,pushConfig(process.env)).unsubscribe(user,body.endpoint));
