@@ -1,14 +1,14 @@
-# Indigo design preview
+# PaperBet v1.6.0 — Indigo design
 
-This branch (`design/indigo`) is for design review only. The original appearance is saved at tag `v1.5.0` (commit `fa6979c1fe3f53e1299fbf3b4f2717c60e20e715`). The production instructions below apply to the stable release on `main`. Keep the preview separate from the private site and its ledger.
+The approved design is now the release on `main`. Midnight blue panels, lavender controls, mint winnings, custom SVG navigation and sport icons, a stadium bankroll card, compact fixtures and a redesigned light theme. The logo uses B sport italic with a matching P, the overlapping mint triangle and a lowercase paperbet wordmark. The selected source artwork is docs/brand/paperbet-b-italic.png. Header/favicon, Apple touch icon, install icons and push icon share the artwork. The SVG wraps the PNG to preserve the selected lettering exactly. Existing singles and cross-competition parlays retain the docked slip and visible balance.
 
-For an isolated local preview on Node 24, use a new browser profile and run:
+The previous release is saved at tag `v1.5.0`, commit `fa6979c1fe3f53e1299fbf3b4f2717c60e20e715`. The original design experiment remains on `design/indigo` at `769d8641aa16bc540c05a929d683e3d948f334cf`.
 
-```sh
-SESSION_SECRET="$(openssl rand -hex 32)" DATABASE_PATH=:memory: PORT=3405 npm start
-```
+No schema, bankroll, history, odds verification, settlement rules, push keys, access policy or background schedule changes. Existing limitations for feed availability, hourly background checks and physical iPhone push delivery still apply. iOS may retain an installed Home Screen icon until the app is re-added. The served manifest and Apple touch icon include the new logo.
 
-Open http://localhost:3405. This preview uses a temporary ledger that disappears on restart. Check the light and dark palettes, sport filters, calendar, and the single and multi-leg slips. Never copy production credentials into the preview.
+106 automated tests pass. Node build, Worker build and Worker syntax checks pass. The design was checked in Chromium at 320–1280 pixels, with dark/light palettes, date/sport navigation, the compact/expanded slip and an offline reload. Physical iPhone/Safari rendering and icon refresh require device verification.
+
+Deploy only to existing private project `appgprj_6ae649c281f88191908046279dd1e693` at https://paperbet-parks.diladiop.chatgpt.site. Preserve D1 `DB`, plugin, runtime secrets and hourly scheduler. Build with `npm run build:worker` last and package `.openai/hosting.json`, `dist/server/index.js`, migrations 0000–0003 and the migration journal. The exact source SHA is the tip of this release (`git log -1 --format=%H`).
 
 ---
 
